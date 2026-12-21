@@ -25,7 +25,7 @@
           "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.1/xiaomi-mi-4a-gigabit-0.1.1.uImage"
         }
       ],
-      "hardware_tested": false,
+      "hardware_tested": true,
       "notes": {
         "en": "The first public release of RustWrt.\n\n**What you get:** the whole system for your router, as listed on its page:\n- internet over DHCP, a fixed address or PPPoE (with a VLAN if your provider needs one);\n- 2.4 and 5 GHz Wi-Fi with WPA2/WPA3 and a guest network;\n- the firewall and port forwarding;\n- parental controls;\n- a WireGuard VPN;\n- USB storage on the Zyxel;\n- the operating modes on the Bullet M2;\n- apps on the Zyxel and the Mi 4A.\n\n**Since the builds tested at home:**\n- The system and its web interface now come from one source repository.\n- The router names itself \"RustWrt\", in the web interface and on the console.\n- The router's features are the same as before.\n\n**Updating:** from a router already running RustWrt, upload the update file on System → Firmware update; your settings\nare kept.\n",
         "tr": "RustWrt'in herkese açık ilk sürümü.\n\n**Neler var:** router'ınızın sayfasında listelenen sistemin tamamı:\n- DHCP, sabit adres ya da PPPoE ile internet (sağlayıcınız gerektiriyorsa VLAN ile);\n- WPA2/WPA3 ve misafir ağıyla 2.4 ve 5 GHz Wi-Fi;\n- güvenlik duvarı ve port yönlendirme;\n- ebeveyn denetimi;\n- WireGuard VPN;\n- Zyxel'de USB depolama;\n- Bullet M2'de çalışma modları;\n- Zyxel ve Mi 4A'da uygulamalar.\n\n**Evde test edilen derlemelere göre değişenler:**\n- Sistem ve web arayüzü artık tek bir kaynak reposundan geliyor.\n- Router kendini web arayüzünde ve konsolda \"RustWrt\" olarak adlandırıyor.\n- Router'ın özellikleri öncekiyle aynı.\n\n**Güncelleme:** RustWrt çalışan bir router'da güncelleme dosyasını Sistem → Yazılım güncelleme bölümünden yükleyin;\nayarlarınız korunur.\n"
@@ -35,5 +35,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 2
+  "sequence": 3
 }

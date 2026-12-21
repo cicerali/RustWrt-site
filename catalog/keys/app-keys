@@ -1,0 +1,3 @@
+# Public key that signs RustWrt app packages and the app catalogue (v1/apps/*.json.sig).
+# One per line: ed25519 <base64 of the 32-byte key> <comment>. Routers running RustWrt trust the same list.
+ed25519 fyRWDtryqShytldiMEB+zh/BQ3gCMwbxZPAUwFHwzag= RustWrt app release key 2026-12

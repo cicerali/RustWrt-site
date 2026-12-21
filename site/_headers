@@ -1,0 +1,13 @@
+# Cloudflare Pages response headers. The catalogue is read by routers and by router web pages on other origins.
+/v1/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/keys/*
+  Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8
+/images/*
+  Cache-Control: public, max-age=86400
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'

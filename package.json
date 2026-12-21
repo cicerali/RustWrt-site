@@ -1,0 +1,16 @@
+{
+  "name": "rustwrt-site",
+  "private": true,
+  "type": "module",
+  "description": "The RustWrt download site: static pages and a signed catalogue made from catalog/",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "marked": "^18.4.2",
+    "smol-toml": "^1.9.1"
+  }
+}

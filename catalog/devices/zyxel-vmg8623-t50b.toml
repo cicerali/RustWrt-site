@@ -1,0 +1,26 @@
+# One router. The page /devices/<id> and v1/devices.json are made from this file and <id>.<lang>.md (the install guide).
+id = "zyxel-vmg8623-t50b"
+vendor = "Zyxel"
+model = "VMG8623-T50B"
+abi = "mips-unknown-linux-musl"
+app_store = true
+order = 1
+
+[summary]
+en = "A DSL/fibre gateway many Turkish internet providers hand out. RustWrt turns it into a fast home router: gigabit ports, dual-band Wi-Fi, USB storage and apps."
+tr = "Türkiye'de birçok internet sağlayıcısının verdiği DSL/fiber modem. RustWrt onu hızlı bir ev router'ına çevirir: gigabit portlar, çift bant Wi-Fi, USB depolama ve uygulamalar."
+
+[specs]
+cpu = "EcoNet EN7516, 2 x MIPS 1004Kc"
+memory = "256 MB RAM, 128 MB NAND flash"
+wifi = "MediaTek MT7615, 2.4 + 5 GHz (AC1200)"
+ports = "4 x gigabit LAN, 1 x gigabit WAN, USB"
+
+[measured]
+en = ["Gigabit wired routing", "5 GHz Wi-Fi about 480 Mbit/s", "PPPoE fibre, USB storage, apps"]
+tr = ["Gigabit kablolu yönlendirme", "5 GHz Wi-Fi yaklaşık 480 Mbit/s", "PPPoE fiber, USB depolama, uygulamalar"]
+
+# Published with every OS release for this router (tools/publish.mjs): a file of the RustWrt repository, its name here.
+[[release.tools]]
+from = "devices/zyxel-vmg8623-t50b/multiboot.py"
+name = "zyxel-multiboot.py"

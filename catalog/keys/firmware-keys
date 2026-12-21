@@ -1,0 +1,3 @@
+# Public key that signs RustWrt firmware images and the firmware catalogue (v1/firmware/*.json.sig).
+# One per line: ed25519 <base64 of the 32-byte key> <comment>. Routers running RustWrt trust the same list.
+ed25519 H2HuD0d4SCKUKfg4tVoe0C5LZxnfiZ3UTgUGmF5dHV0= RustWrt release key 2026-12

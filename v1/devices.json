@@ -1,0 +1,28 @@
+{
+  "devices": [
+    {
+      "abi": "mips-unknown-linux-musl",
+      "app_store": true,
+      "id": "zyxel-vmg8623-t50b",
+      "name": "Zyxel VMG8623-T50B",
+      "page": "https://rustwrt.pages.dev/devices/zyxel-vmg8623-t50b/"
+    },
+    {
+      "abi": "mipsel-unknown-linux-musl",
+      "app_store": true,
+      "id": "xiaomi-mi-4a-gigabit",
+      "name": "Xiaomi Mi Router 4A Gigabit Edition",
+      "page": "https://rustwrt.pages.dev/devices/xiaomi-mi-4a-gigabit/"
+    },
+    {
+      "abi": "mips-unknown-linux-musl",
+      "app_store": false,
+      "id": "ubiquiti-bullet-m2",
+      "name": "Ubiquiti Bullet M2 (XM)",
+      "page": "https://rustwrt.pages.dev/devices/ubiquiti-bullet-m2/"
+    }
+  ],
+  "expires": "2027-12-21",
+  "schema": 1,
+  "sequence": 1
+}

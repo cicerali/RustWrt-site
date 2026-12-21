@@ -1,0 +1,20 @@
+id = "xiaomi-mi-4a-gigabit"
+vendor = "Xiaomi"
+model = "Mi Router 4A Gigabit Edition"
+abi = "mipsel-unknown-linux-musl"
+app_store = true
+order = 2
+
+[summary]
+en = "A small, cheap dual-band router with gigabit ports. With RustWrt it routes a gigabit line with CPU to spare and runs apps."
+tr = "Gigabit portlu, küçük ve ucuz çift bant router. RustWrt ile gigabit hattı işlemcisi yorulmadan yönlendirir ve uygulama çalıştırır."
+
+[specs]
+cpu = "MediaTek MT7621A, 2 cores / 4 threads, 880 MHz"
+memory = "128 MB RAM, 16 MB flash"
+wifi = "MT7603 2.4 GHz + MT7612 5 GHz"
+ports = "2 x gigabit LAN, 1 x gigabit WAN"
+
+[measured]
+en = ["Wired about 940 Mbit/s", "5 GHz Wi-Fi about 500 Mbit/s", "Apps"]
+tr = ["Kablolu yaklaşık 940 Mbit/s", "5 GHz Wi-Fi yaklaşık 500 Mbit/s", "Uygulamalar"]

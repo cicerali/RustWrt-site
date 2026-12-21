@@ -1,0 +1,20 @@
+id = "ubiquiti-bullet-m2"
+vendor = "Ubiquiti"
+model = "Bullet M2 (XM)"
+abi = "mips-unknown-linux-musl"
+app_store = false
+order = 3
+
+[summary]
+en = "An outdoor 2.4 GHz radio with one Ethernet port. RustWrt runs it as an access point, a Wi-Fi client, a repeater or a one-port router."
+tr = "Tek Ethernet portlu, dış mekân 2.4 GHz telsiz. RustWrt ile erişim noktası, Wi-Fi istemcisi, tekrarlayıcı ya da tek portlu router olarak çalışır."
+
+[specs]
+cpu = "Atheros AR7241, 400 MHz"
+memory = "32 MB RAM, 8 MB flash"
+wifi = "Atheros AR9280, 2.4 GHz, 12 dB amplifier"
+ports = "1 x 100 Mbit/s Ethernet with PoE in"
+
+[measured]
+en = ["Wi-Fi 30-44 Mbit/s down, 29-33 up", "Signal strength on its LEDs", "No room for apps"]
+tr = ["Wi-Fi indirme 30-44, yükleme 29-33 Mbit/s", "Sinyal gücü LED'lerinde", "Uygulamalara yer yok"]

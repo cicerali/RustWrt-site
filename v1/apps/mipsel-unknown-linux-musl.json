@@ -1,7 +1,138 @@
 {
   "abi": "mipsel-unknown-linux-musl",
-  "apps": [],
+  "apps": [
+    {
+      "description": {
+        "en": "Blocks ads and trackers for the whole network: names on a block list get no address from the router's DNS.",
+        "tr": "Tüm ağ için reklamları ve izleyicileri engeller: engel listesindeki adlar yönlendiricinin DNS'inden adres almaz."
+      },
+      "homepage": null,
+      "id": "adblock",
+      "license": "MIT OR Apache-2.0",
+      "name": {
+        "en": "Ad blocker",
+        "tr": "Reklam engelleyici"
+      },
+      "page": "https://rustwrt-os.pages.dev/apps/adblock/",
+      "versions": [
+        {
+          "api": 4,
+          "capabilities": [],
+          "date": "2026-12-22",
+          "file": {
+            "name": "adblock-0.1.5-mipsel-unknown-linux-musl.rwa",
+            "sha256": "43f29f0ec8943b220628f9a96a6a848a97710594d47f9d69c28c89b2e395189a",
+            "size": 360448,
+            "url": "https://github.com/cicerali/RustWrt-site/releases/download/app-adblock-0.1.5/adblock-0.1.5-mipsel-unknown-linux-musl.rwa"
+          },
+          "notes": {
+            "en": "The first public release. It blocks ads and trackers for every device on your network, at the router's DNS.\n\n- **Block lists:** the AdGuard DNS filter, HaGeZi Multi Normal, Pro or Pro++, or a list of your own.\n- **Your own lists:** names that are never blocked, and names that are always blocked.\n- **Updates:** the list is downloaded again every 24 hours; you can change how often.\n- **Its page:** how many questions it blocked, and when the list was last updated.\n",
+            "tr": "Herkese açık ilk sürüm. Ağınızdaki tüm cihazlar için reklamları ve izleyicileri router'ın DNS'inde engeller.\n\n- **Engel listeleri:** AdGuard DNS filtresi; HaGeZi Multi Normal, Pro ya da Pro++; ya da kendi listeniz.\n- **Kendi listeleriniz:** hiç engellenmeyecek adlar ve her zaman engellenecek adlar.\n- **Güncelleme:** liste her 24 saatte bir yeniden indirilir; bu süreyi değiştirebilirsiniz.\n- **Sayfası:** kaç sorunun engellendiğini ve listenin en son ne zaman güncellendiğini gösterir.\n"
+          },
+          "version": "0.1.5"
+        }
+      ]
+    },
+    {
+      "description": {
+        "en": "Sends the network's DNS questions to the provider encrypted, so nobody on the way sees or changes them.",
+        "tr": "Ağdaki DNS sorgularını sağlayıcıya şifreli gönderir; yoldaki kimse sorulan adları göremez veya değiştiremez."
+      },
+      "homepage": null,
+      "id": "doh",
+      "license": "MIT OR Apache-2.0",
+      "name": {
+        "en": "Encrypted DNS (DNS over HTTPS)",
+        "tr": "Şifreli DNS (DNS over HTTPS)"
+      },
+      "page": "https://rustwrt-os.pages.dev/apps/doh/",
+      "versions": [
+        {
+          "api": 3,
+          "capabilities": [],
+          "date": "2026-12-22",
+          "file": {
+            "name": "doh-1.0.4-mipsel-unknown-linux-musl.rwa",
+            "sha256": "309c626fc65fd10b1ebf77f9d76bdc3fa1101b498164e8ee685b3ab14f3a494e",
+            "size": 344064,
+            "url": "https://github.com/cicerali/RustWrt-site/releases/download/app-doh-1.0.4/doh-1.0.4-mipsel-unknown-linux-musl.rwa"
+          },
+          "notes": {
+            "en": "The first public release. Your network's DNS questions go to the provider encrypted (DNS over HTTPS), so nobody on the\nway can read or change them.\n\n- **Providers:** Cloudflare, Quad9, Google, or a server of your own.\n- **Test button:** sends one question through the chosen server before you save.\n",
+            "tr": "Herkese açık ilk sürüm. Ağınızın DNS soruları sağlayıcıya şifreli gider (DNS over HTTPS); yoldaki kimse onları okuyamaz\nya da değiştiremez.\n\n- **Sağlayıcılar:** Cloudflare, Quad9, Google ya da kendi sunucunuz.\n- **Test düğmesi:** kaydetmeden önce seçilen sunucuya bir soru gönderir.\n"
+          },
+          "version": "1.0.4"
+        }
+      ]
+    },
+    {
+      "description": {
+        "en": "Connects the router to your VPN provider: every device on your network uses the VPN, with nothing to set up on them.",
+        "tr": "Router'ı VPN sağlayıcınıza bağlar: ağınızdaki her cihaz, üzerinde hiçbir ayar yapmadan VPN'i kullanır."
+      },
+      "homepage": "https://openvpn.net/community/",
+      "id": "openvpn",
+      "license": "GPL-2.0-only AND (MIT OR Apache-2.0)",
+      "name": {
+        "en": "OpenVPN client",
+        "tr": "OpenVPN istemcisi"
+      },
+      "page": "https://rustwrt-os.pages.dev/apps/openvpn/",
+      "versions": [
+        {
+          "api": 6,
+          "capabilities": [
+            "tun"
+          ],
+          "date": "2026-12-22",
+          "file": {
+            "name": "openvpn-0.1.5-mipsel-unknown-linux-musl.rwa",
+            "sha256": "e769a90f1f58f750d19fae8439d486e7f305d3f9cc463183b805ba787545452f",
+            "size": 458752,
+            "url": "https://github.com/cicerali/RustWrt-site/releases/download/app-openvpn-0.1.5/openvpn-0.1.5-mipsel-unknown-linux-musl.rwa"
+          },
+          "notes": {
+            "en": "The first public release. It connects the router to your VPN provider, so every device on your network uses the VPN\nwith nothing to set up on it.\n\n- **Setup:** use the `.ovpn` profile your provider gives you, with a user name and password if it needs them.\n- **What goes through the VPN:** all internet traffic, or only the networks the server names.\n- **Kill switch:** when it is on and the VPN drops, the devices have no internet until it is back.\n- **Inside:** OpenVPN 2.7.9 (GPL-2.0) with Mbed TLS 4.1.2 (Apache-2.0). Their source code is published with this\n  release.\n",
+            "tr": "Herkese açık ilk sürüm. Router'ı VPN sağlayıcınıza bağlar; ağınızdaki her cihaz, üzerinde hiçbir ayar yapmadan VPN'i\nkullanır.\n\n- **Kurulum:** sağlayıcınızın verdiği `.ovpn` profilini kullanın; gerekiyorsa kullanıcı adı ve şifreyle.\n- **VPN'den ne geçsin:** tüm internet trafiği ya da yalnızca sunucunun bildirdiği ağlar.\n- **Kill switch:** açıkken VPN düşerse, VPN geri gelene kadar cihazların interneti olmaz.\n- **İçindekiler:** OpenVPN 2.7.9 (GPL-2.0) ve Mbed TLS 4.1.2 (Apache-2.0). Kaynak kodları bu sürümle birlikte\n  yayınlanır.\n"
+          },
+          "version": "0.1.5"
+        }
+      ]
+    },
+    {
+      "description": {
+        "en": "Minimal Vi / Vim text editor for the router shell (SSH and serial console).",
+        "tr": "Yönlendirici kabuğu (SSH ve seri konsol) için küçük boyutlu Vi / Vim metin düzenleyicisi."
+      },
+      "homepage": null,
+      "id": "vim",
+      "license": "MIT OR Apache-2.0",
+      "name": {
+        "en": "Vi / Vim editor",
+        "tr": "Vi / Vim düzenleyici"
+      },
+      "page": "https://rustwrt-os.pages.dev/apps/vim/",
+      "versions": [
+        {
+          "api": 5,
+          "capabilities": [],
+          "date": "2026-12-22",
+          "file": {
+            "name": "vim-0.1.1-mipsel-unknown-linux-musl.rwa",
+            "sha256": "108e8fb1905767694772defcd063d3a6afb495f3bf12b1f52057a035f096e313",
+            "size": 77824,
+            "url": "https://github.com/cicerali/RustWrt-site/releases/download/app-vim-0.1.1/vim-0.1.1-mipsel-unknown-linux-musl.rwa"
+          },
+          "notes": {
+            "en": "The first public release. It adds the `vi` and `vim` commands to the router's shell (SSH or console), for editing a\nfile on the router.\n",
+            "tr": "Herkese açık ilk sürüm. Router'da bir dosyayı düzenlemek için router'ın kabuğuna (SSH ya da konsol) `vi` ve `vim`\nkomutlarını ekler.\n"
+          },
+          "version": "0.1.1"
+        }
+      ]
+    }
+  ],
   "expires": "2027-12-21",
   "schema": 1,
-  "sequence": 1
+  "sequence": 2
 }

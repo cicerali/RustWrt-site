@@ -1,0 +1,12 @@
+# Written by tools/publish.mjs from adblock/manifest.toml of the latest release.
+id = "adblock"
+license = "MIT OR Apache-2.0"
+kind = "service"
+
+[name]
+en = "Ad blocker"
+tr = "Reklam engelleyici"
+
+[description]
+en = "Blocks ads and trackers for the whole network: names on a block list get no address from the router's DNS."
+tr = "Tüm ağ için reklamları ve izleyicileri engeller: engel listesindeki adlar yönlendiricinin DNS'inden adres almaz."

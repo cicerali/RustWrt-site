@@ -1,0 +1,12 @@
+# Written by tools/publish.mjs from doh/manifest.toml of the latest release.
+id = "doh"
+license = "MIT OR Apache-2.0"
+kind = "service"
+
+[name]
+en = "Encrypted DNS (DNS over HTTPS)"
+tr = "Şifreli DNS (DNS over HTTPS)"
+
+[description]
+en = "Sends the network's DNS questions to the provider encrypted, so nobody on the way sees or changes them."
+tr = "Ağdaki DNS sorgularını sağlayıcıya şifreli gönderir; yoldaki kimse sorulan adları göremez veya değiştiremez."

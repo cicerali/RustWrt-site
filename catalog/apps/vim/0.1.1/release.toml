@@ -1,0 +1,19 @@
+# Written by tools/publish.mjs: the release app-vim-0.1.1 of cicerali/RustWrt-site.
+version = "0.1.1"
+date = "2026-12-22"
+api = 5
+capabilities = []
+
+[[files]]
+abi = "mips-unknown-linux-musl"
+name = "vim-0.1.1-mips-unknown-linux-musl.rwa"
+size = 73728
+sha256 = "d1005aee85548847657906627c77555195714f84fe936c463b440de85abc2066"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-vim-0.1.1/vim-0.1.1-mips-unknown-linux-musl.rwa"
+
+[[files]]
+abi = "mipsel-unknown-linux-musl"
+name = "vim-0.1.1-mipsel-unknown-linux-musl.rwa"
+size = 77824
+sha256 = "108e8fb1905767694772defcd063d3a6afb495f3bf12b1f52057a035f096e313"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-vim-0.1.1/vim-0.1.1-mipsel-unknown-linux-musl.rwa"

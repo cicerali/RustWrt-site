@@ -1,7 +1,46 @@
 {
   "board": "zyxel-vmg8623-t50b",
   "expires": "2027-12-21",
-  "releases": [],
+  "releases": [
+    {
+      "apps_api": 6,
+      "capabilities": [
+        "tun"
+      ],
+      "channel": "stable",
+      "date": "2026-12-22",
+      "files": [
+        {
+          "name": "zyxel-vmg8623-t50b-0.1.1-sysupgrade.bin",
+          "role": "update",
+          "sha256": "84208c3878a14bcd4ac6e1f1c9f3c1bc76c4f6b945189f628f30f2ca8f3898ee",
+          "size": 5196383,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.1/zyxel-vmg8623-t50b-0.1.1-sysupgrade.bin"
+        },
+        {
+          "name": "zyxel-vmg8623-t50b-0.1.1-tclinux.trx",
+          "role": "install",
+          "sha256": "9a56bf23f9c3e96a1ba8e5d73eed1a41a888d4b068065bb0c74e1ff6eedfb09c",
+          "size": 5196127,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.1/zyxel-vmg8623-t50b-0.1.1-tclinux.trx"
+        },
+        {
+          "name": "zyxel-multiboot.py",
+          "role": "tool",
+          "sha256": "f64b69184ce78f9d0c13998f6cba0e0a41dbd73ca9b25b4080c1a99fc2e4af8e",
+          "size": 15181,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.1/zyxel-multiboot.py"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "The first public release of RustWrt.\n\n**What you get:** the whole system for your router, as listed on its page:\n- internet over DHCP, a fixed address or PPPoE (with a VLAN if your provider needs one);\n- 2.4 and 5 GHz Wi-Fi with WPA2/WPA3 and a guest network;\n- the firewall and port forwarding;\n- parental controls;\n- a WireGuard VPN;\n- USB storage on the Zyxel;\n- the operating modes on the Bullet M2;\n- apps on the Zyxel and the Mi 4A.\n\n**Since the builds tested at home:**\n- The system and its web interface now come from one source repository.\n- The router names itself \"RustWrt\", in the web interface and on the console.\n- The router's features are the same as before.\n\n**Updating:** from a router already running RustWrt, upload the update file on System → Firmware update; your settings\nare kept.\n",
+        "tr": "RustWrt'in herkese açık ilk sürümü.\n\n**Neler var:** router'ınızın sayfasında listelenen sistemin tamamı:\n- DHCP, sabit adres ya da PPPoE ile internet (sağlayıcınız gerektiriyorsa VLAN ile);\n- WPA2/WPA3 ve misafir ağıyla 2.4 ve 5 GHz Wi-Fi;\n- güvenlik duvarı ve port yönlendirme;\n- ebeveyn denetimi;\n- WireGuard VPN;\n- Zyxel'de USB depolama;\n- Bullet M2'de çalışma modları;\n- Zyxel ve Mi 4A'da uygulamalar.\n\n**Evde test edilen derlemelere göre değişenler:**\n- Sistem ve web arayüzü artık tek bir kaynak reposundan geliyor.\n- Router kendini web arayüzünde ve konsolda \"RustWrt\" olarak adlandırıyor.\n- Router'ın özellikleri öncekiyle aynı.\n\n**Güncelleme:** RustWrt çalışan bir router'da güncelleme dosyasını Sistem → Yazılım güncelleme bölümünden yükleyin;\nayarlarınız korunur.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.1/",
+      "version": "0.1.1"
+    }
+  ],
   "schema": 1,
-  "sequence": 1
+  "sequence": 2
 }

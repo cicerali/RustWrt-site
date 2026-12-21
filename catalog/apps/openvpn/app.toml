@@ -1,0 +1,13 @@
+# Written by tools/publish.mjs from openvpn/manifest.toml of the latest release.
+id = "openvpn"
+license = "GPL-2.0-only AND (MIT OR Apache-2.0)"
+homepage = "https://openvpn.net/community/"
+kind = "service"
+
+[name]
+en = "OpenVPN client"
+tr = "OpenVPN istemcisi"
+
+[description]
+en = "Connects the router to your VPN provider: every device on your network uses the VPN, with nothing to set up on them."
+tr = "Router'ı VPN sağlayıcınıza bağlar: ağınızdaki her cihaz, üzerinde hiçbir ayar yapmadan VPN'i kullanır."

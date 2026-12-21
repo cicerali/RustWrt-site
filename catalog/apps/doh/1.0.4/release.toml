@@ -1,0 +1,19 @@
+# Written by tools/publish.mjs: the release app-doh-1.0.4 of cicerali/RustWrt-site.
+version = "1.0.4"
+date = "2026-12-22"
+api = 3
+capabilities = []
+
+[[files]]
+abi = "mips-unknown-linux-musl"
+name = "doh-1.0.4-mips-unknown-linux-musl.rwa"
+size = 335872
+sha256 = "079d97d0d2c12148497f9ef75c6e969a2ebadc39bcea67edca5d7c962787e26a"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-doh-1.0.4/doh-1.0.4-mips-unknown-linux-musl.rwa"
+
+[[files]]
+abi = "mipsel-unknown-linux-musl"
+name = "doh-1.0.4-mipsel-unknown-linux-musl.rwa"
+size = 344064
+sha256 = "309c626fc65fd10b1ebf77f9d76bdc3fa1101b498164e8ee685b3ab14f3a494e"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-doh-1.0.4/doh-1.0.4-mipsel-unknown-linux-musl.rwa"

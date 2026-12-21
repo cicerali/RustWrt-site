@@ -1,0 +1,12 @@
+# Written by tools/publish.mjs from vim/manifest.toml of the latest release.
+id = "vim"
+license = "MIT OR Apache-2.0"
+kind = "command"
+
+[name]
+en = "Vi / Vim editor"
+tr = "Vi / Vim düzenleyici"
+
+[description]
+en = "Minimal Vi / Vim text editor for the router shell (SSH and serial console)."
+tr = "Yönlendirici kabuğu (SSH ve seri konsol) için küçük boyutlu Vi / Vim metin düzenleyicisi."

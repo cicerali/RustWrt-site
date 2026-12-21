@@ -1,0 +1,25 @@
+# Written by tools/publish.mjs: the release app-openvpn-0.1.5 of cicerali/RustWrt-site.
+version = "0.1.5"
+date = "2026-12-22"
+api = 6
+capabilities = ["tun"]
+
+[[files]]
+abi = "mips-unknown-linux-musl"
+name = "openvpn-0.1.5-mips-unknown-linux-musl.rwa"
+size = 442368
+sha256 = "0911c5f6d7e648ea2c142717826fdb24484b211ef214d016e95ae76bdd495435"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-openvpn-0.1.5/openvpn-0.1.5-mips-unknown-linux-musl.rwa"
+
+[[files]]
+abi = "mipsel-unknown-linux-musl"
+name = "openvpn-0.1.5-mipsel-unknown-linux-musl.rwa"
+size = 458752
+sha256 = "e769a90f1f58f750d19fae8439d486e7f305d3f9cc463183b805ba787545452f"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-openvpn-0.1.5/openvpn-0.1.5-mipsel-unknown-linux-musl.rwa"
+
+[[source]]
+name = "openvpn-0.1.5-source.tar"
+size = 8704000
+sha256 = "48f1b8462f4f9ab7ac8ea492f1dec7f6d6aa63328c1d3ec6a4b5bfaaf207b81c"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-openvpn-0.1.5/openvpn-0.1.5-source.tar"

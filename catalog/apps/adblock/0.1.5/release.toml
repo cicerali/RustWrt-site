@@ -1,0 +1,19 @@
+# Written by tools/publish.mjs: the release app-adblock-0.1.5 of cicerali/RustWrt-site.
+version = "0.1.5"
+date = "2026-12-22"
+api = 4
+capabilities = []
+
+[[files]]
+abi = "mips-unknown-linux-musl"
+name = "adblock-0.1.5-mips-unknown-linux-musl.rwa"
+size = 352256
+sha256 = "589de4fa5a7b5e46eb1a87af974484721a916cc5b6266e5689425d2abcef4762"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-adblock-0.1.5/adblock-0.1.5-mips-unknown-linux-musl.rwa"
+
+[[files]]
+abi = "mipsel-unknown-linux-musl"
+name = "adblock-0.1.5-mipsel-unknown-linux-musl.rwa"
+size = 360448
+sha256 = "43f29f0ec8943b220628f9a96a6a848a97710594d47f9d69c28c89b2e395189a"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/app-adblock-0.1.5/adblock-0.1.5-mipsel-unknown-linux-musl.rwa"

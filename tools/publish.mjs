@@ -66,12 +66,13 @@ function releaseExists(tag) {
   try { gh(['release', 'view', tag, '-R', GITHUB_REPO]); return true; } catch { return false; }
 }
 
-function upload(tag, title, notes, files) {
+// latest: only an OS release is GitHub's "Latest" (an app release must not take it)
+function upload(tag, title, notes, files, latest) {
   if (DRY || NO_UPLOAD) { say(`  (${DRY ? 'dry run' : 'no upload'}) would create release ${tag} with ${files.length} files`); return; }
   const notesFile = path.join(os.tmpdir(), `rustwrt-${tag}-notes.md`);
   fs.writeFileSync(notesFile, notes);
   say(`  uploading ${tag} (${files.length} files)...`);
-  gh(['release', 'create', tag, '-R', GITHUB_REPO, '--title', title, '--notes-file'], [notesFile, ...files]);
+  gh(['release', 'create', tag, '-R', GITHUB_REPO, '--title', title, `--latest=${latest}`, '--notes-file'], [notesFile, ...files]);
   // what GitHub holds must be what was checked here
   const assets = JSON.parse(gh(['api', `repos/${GITHUB_REPO}/releases/tags/${tag}`]));
   for (const f of files) {
@@ -180,7 +181,7 @@ function publishOs() {
 
   if (!DRY && !NO_UPLOAD && releaseExists(tag)) fail(`the GitHub release ${tag} already exists`);
   const siteUrl = `${cat.site.base_url}/firmware/${version}/`;
-  upload(tag, `RustWrt ${version}`, `${notes.en}\nFiles per router, install guides and checksums: ${siteUrl}\n`, staged);
+  upload(tag, `RustWrt ${version}`, `${notes.en}\nFiles per router, install guides and checksums: ${siteUrl}\n`, staged, true);
 
   const date = notes.front.date || today();
   const toml = [
@@ -285,7 +286,7 @@ function publishApp() {
 
   if (!DRY && !NO_UPLOAD && releaseExists(tag)) fail(`the GitHub release ${tag} already exists`);
   const name = manifest.name;
-  upload(tag, `${name} ${version}`, `${en.text}\nWhich file for which router, and how to install: ${cat.site.base_url}/apps/${id}/\n`, staged);
+  upload(tag, `${name} ${version}`, `${en.text}\nWhich file for which router, and how to install: ${cat.site.base_url}/apps/${id}/\n`, staged, false);
 
   const trText = manifest.text?.tr || {};
   const isCommand = manifest.command && !manifest.service;

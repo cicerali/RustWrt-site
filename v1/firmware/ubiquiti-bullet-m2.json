@@ -9,6 +9,35 @@
       "date": "2026-12-22",
       "files": [
         {
+          "name": "ubiquiti-bullet-m2-0.1.2-sysupgrade.bin",
+          "role": "update",
+          "sha256": "3a78edb9fa63c7623ea5d822b64fbd4e1b6f297e73abf23a80abfa011b207f08",
+          "size": 3341178,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/ubiquiti-bullet-m2-0.1.2-sysupgrade.bin"
+        },
+        {
+          "name": "ubiquiti-bullet-m2-0.1.2-factory.bin",
+          "role": "install",
+          "sha256": "e83dbbec9e749e447b33d751f4dd849b4357f5c5b85dd0e85701a3326cc7f32a",
+          "size": 3341330,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/ubiquiti-bullet-m2-0.1.2-factory.bin"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "Updates from the router itself: new firmware and apps come to you, nothing to download by hand.\n\n**New:**\n- **Firmware updates on System → Firmware update.** Once a day the router reads the signed list of releases on the\n  download site. When a newer RustWrt is published for your router, the page shows it with its notes, and one button\n  downloads, checks and installs it. Your settings are kept. Uploading an update file by hand still works.\n- **The app store** (Zyxel VMG8623-T50B and Mi 4A): a page of the apps published for your router, with shelves, search,\n  screenshots and notes. Install or update an app with one button, or all updates at once with **Update all**. An update\n  that adds a new port, command or DNS hook still asks you first.\n- **Update settings** (in either place): turn the daily check off, or read the lists from another address. They are\n  part of the router's settings, and a change is confirmed like any other.\n\n**Safety:** the lists and every file are signed, and the router checks the signature, the size and the checksum\nbefore it installs anything. An older or replayed list is refused.\n\n**Updating:** from a router running 0.1.1, upload the update file on System → Firmware update; your settings are\nkept. From this release on, the router offers the next ones itself.\n",
+        "tr": "Güncellemeler artık router'ın kendisinden: yeni firmware ve uygulamalar size gelir, elle bir şey indirmeniz gerekmez.\n\n**Yenilikler:**\n- **Sistem → Firmware güncelleme'de firmware güncellemeleri.** Router günde bir kez indirme sitesindeki imzalı sürüm\n  listesini okur. Router'ınız için daha yeni bir RustWrt yayınlandığında sayfa onu notlarıyla gösterir; tek bir düğme\n  indirir, doğrular ve kurar. Ayarlarınız korunur. Güncelleme dosyasını elle yüklemek de hâlâ mümkündür.\n- **Uygulama mağazası** (Zyxel VMG8623-T50B ve Mi 4A): router'ınız için yayınlanan uygulamaların sayfası; raflar, arama,\n  ekran görüntüleri ve notlarla. Bir uygulamayı tek düğmeyle kurun ya da güncelleyin, ya da **Hepsini güncelle** ile tüm\n  güncellemeleri birden yapın. Yeni bir port, komut ya da DNS bağlantısı ekleyen bir güncelleme yine önce size sorar.\n- **Güncelleme ayarları** (iki sayfada da): günlük kontrolü kapatın ya da listeleri başka bir adresten okuyun. Bunlar\n  router'ın ayarlarının parçasıdır ve her değişiklik gibi onaylanır.\n\n**Güvenlik:** listeler ve her dosya imzalıdır; router bir şey kurmadan önce imzayı, boyutu ve sağlama toplamını kontrol\neder. Daha eski ya da tekrar gönderilmiş bir liste reddedilir.\n\n**Güncelleme:** 0.1.1 çalışan bir router'da güncelleme dosyasını Sistem → Firmware güncelleme'den yükleyin; ayarlarınız\nkorunur. Bu sürümden sonra router sonrakileri kendisi önerir.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.2/",
+      "version": "0.1.2"
+    },
+    {
+      "apps_api": 6,
+      "capabilities": [],
+      "channel": "stable",
+      "date": "2026-12-22",
+      "files": [
+        {
           "name": "ubiquiti-bullet-m2-0.1.1-sysupgrade.bin",
           "role": "update",
           "sha256": "d79554beebdeff8d67fe16cbdb3a0ae23a78f12c94ebf23c9df290f736e4ec3a",
@@ -33,5 +62,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 6
+  "sequence": 7
 }

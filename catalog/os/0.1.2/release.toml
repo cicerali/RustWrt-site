@@ -1,0 +1,74 @@
+# Written by tools/publish.mjs: the release os-0.1.2 of cicerali/RustWrt-site.
+version = "0.1.2"
+date = "2026-12-22"
+channel = "stable"
+apps_api = 6
+hardware_tested = []
+
+[capabilities]
+"zyxel-vmg8623-t50b" = ["tun"]
+"xiaomi-mi-4a-gigabit" = ["tun"]
+"ubiquiti-bullet-m2" = []
+
+[[files]]
+board = "zyxel-vmg8623-t50b"
+role = "update"
+name = "zyxel-vmg8623-t50b-0.1.2-sysupgrade.bin"
+size = 5276016
+sha256 = "08d805598421a08f4c762bc14242a34cd7aa8a5955f3da65bf6291d4d8bce841"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/zyxel-vmg8623-t50b-0.1.2-sysupgrade.bin"
+
+[[files]]
+board = "zyxel-vmg8623-t50b"
+role = "install"
+name = "zyxel-vmg8623-t50b-0.1.2-tclinux.trx"
+size = 5275760
+sha256 = "9bdaeab7fa8d03e603039682b4534bfecc492643379399442d3e02ba4acf6b70"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/zyxel-vmg8623-t50b-0.1.2-tclinux.trx"
+
+[[files]]
+board = "zyxel-vmg8623-t50b"
+role = "tool"
+name = "zyxel-multiboot.py"
+size = 15181
+sha256 = "f64b69184ce78f9d0c13998f6cba0e0a41dbd73ca9b25b4080c1a99fc2e4af8e"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/zyxel-multiboot.py"
+
+[[files]]
+board = "xiaomi-mi-4a-gigabit"
+role = "update"
+name = "xiaomi-mi-4a-gigabit-0.1.2-sysupgrade.bin"
+size = 4718175
+sha256 = "86fd51a26634838f01f7e0000c7ea516e4eec00a32014041b8f3580c8f419e80"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/xiaomi-mi-4a-gigabit-0.1.2-sysupgrade.bin"
+
+[[files]]
+board = "xiaomi-mi-4a-gigabit"
+role = "install"
+name = "xiaomi-mi-4a-gigabit-0.1.2.uImage"
+size = 4717919
+sha256 = "f8e6c1b1cf95fac52f20a7c8226e6e367ec489fd17f1e008335d6df260c0bc6a"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/xiaomi-mi-4a-gigabit-0.1.2.uImage"
+
+[[files]]
+board = "ubiquiti-bullet-m2"
+role = "update"
+name = "ubiquiti-bullet-m2-0.1.2-sysupgrade.bin"
+size = 3341178
+sha256 = "3a78edb9fa63c7623ea5d822b64fbd4e1b6f297e73abf23a80abfa011b207f08"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/ubiquiti-bullet-m2-0.1.2-sysupgrade.bin"
+
+[[files]]
+board = "ubiquiti-bullet-m2"
+role = "install"
+name = "ubiquiti-bullet-m2-0.1.2-factory.bin"
+size = 3341330
+sha256 = "e83dbbec9e749e447b33d751f4dd849b4357f5c5b85dd0e85701a3326cc7f32a"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/ubiquiti-bullet-m2-0.1.2-factory.bin"
+
+[[files]]
+role = "source"
+name = "rustwrt-0.1.2-gpl-source.tar"
+size = 193617920
+sha256 = "db19171ab9514f114104de5cd877a22923b5b8a80adc73f32eebed4d0cc13511"
+url = "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.2/rustwrt-0.1.2-gpl-source.tar"

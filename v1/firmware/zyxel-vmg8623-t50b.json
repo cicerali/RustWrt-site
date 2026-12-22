@@ -11,6 +11,44 @@
       "date": "2026-12-22",
       "files": [
         {
+          "name": "zyxel-vmg8623-t50b-0.1.3-sysupgrade.bin",
+          "role": "update",
+          "sha256": "82dbf2081982aeb46a44aad088bff61eee6e0c1c8984ef722acf31435e4a5c43",
+          "size": 5276609,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.3/zyxel-vmg8623-t50b-0.1.3-sysupgrade.bin"
+        },
+        {
+          "name": "zyxel-vmg8623-t50b-0.1.3-tclinux.trx",
+          "role": "install",
+          "sha256": "aca666e6f8a08e2268e854170f994d999040fe0a953e9be3b077762afae92b78",
+          "size": 5276353,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.3/zyxel-vmg8623-t50b-0.1.3-tclinux.trx"
+        },
+        {
+          "name": "zyxel-multiboot.py",
+          "role": "tool",
+          "sha256": "f64b69184ce78f9d0c13998f6cba0e0a41dbd73ca9b25b4080c1a99fc2e4af8e",
+          "size": 15181,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.3/zyxel-multiboot.py"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "The router reaches the download site from networks that filter it.\n\n**Fixed:** on some networks (several in Turkey) the connection to the download site was cut, so a check took about\n30 seconds and read the lists from the GitHub copy instead. The router now opens its secure connections in a way these\nfilters let through: the check takes about a second. Nothing else changes, and the lists and files are checked as\nbefore.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your\nsettings are kept. From 0.1.1, upload its update file there.\n",
+        "tr": "Router indirme sitesine, siteyi filtreleyen ağlardan da ulaşır.\n\n**Düzeltilen:** bazı ağlarda (Türkiye'deki birkaçında) indirme sitesine bağlantı kesiliyordu; bu yüzden bir kontrol\nyaklaşık 30 saniye sürüyor ve listeler GitHub'daki kopyadan okunuyordu. Router güvenli bağlantılarını artık bu filtrelerin\ngeçirdiği bir biçimde açıyor: kontrol yaklaşık bir saniye sürer. Başka bir şey değişmez; listeler ve dosyalar eskisi gibi\ndoğrulanır.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız\nkorunur. 0.1.1'den güncelleme dosyasını aynı yerden yükleyin.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.3/",
+      "version": "0.1.3"
+    },
+    {
+      "apps_api": 6,
+      "capabilities": [
+        "tun"
+      ],
+      "channel": "stable",
+      "date": "2026-12-22",
+      "files": [
+        {
           "name": "zyxel-vmg8623-t50b-0.1.2-sysupgrade.bin",
           "role": "update",
           "sha256": "08d805598421a08f4c762bc14242a34cd7aa8a5955f3da65bf6291d4d8bce841",
@@ -80,5 +118,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 8
+  "sequence": 9
 }

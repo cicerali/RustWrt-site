@@ -9,6 +9,35 @@
       "date": "2026-12-22",
       "files": [
         {
+          "name": "ubiquiti-bullet-m2-0.1.3-sysupgrade.bin",
+          "role": "update",
+          "sha256": "37ef97df59742caa5da779a3a32f085dabda1d7a2b9e96db1e78b9ddaa592e9e",
+          "size": 3340955,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.3/ubiquiti-bullet-m2-0.1.3-sysupgrade.bin"
+        },
+        {
+          "name": "ubiquiti-bullet-m2-0.1.3-factory.bin",
+          "role": "install",
+          "sha256": "fb64cd9a26abbf6cb5fa0b4fab04e753778c03472016e97877641b8320ee21f9",
+          "size": 3341107,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.3/ubiquiti-bullet-m2-0.1.3-factory.bin"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "The router reaches the download site from networks that filter it.\n\n**Fixed:** on some networks (several in Turkey) the connection to the download site was cut, so a check took about\n30 seconds and read the lists from the GitHub copy instead. The router now opens its secure connections in a way these\nfilters let through: the check takes about a second. Nothing else changes, and the lists and files are checked as\nbefore.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your\nsettings are kept. From 0.1.1, upload its update file there.\n",
+        "tr": "Router indirme sitesine, siteyi filtreleyen ağlardan da ulaşır.\n\n**Düzeltilen:** bazı ağlarda (Türkiye'deki birkaçında) indirme sitesine bağlantı kesiliyordu; bu yüzden bir kontrol\nyaklaşık 30 saniye sürüyor ve listeler GitHub'daki kopyadan okunuyordu. Router güvenli bağlantılarını artık bu filtrelerin\ngeçirdiği bir biçimde açıyor: kontrol yaklaşık bir saniye sürer. Başka bir şey değişmez; listeler ve dosyalar eskisi gibi\ndoğrulanır.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız\nkorunur. 0.1.1'den güncelleme dosyasını aynı yerden yükleyin.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.3/",
+      "version": "0.1.3"
+    },
+    {
+      "apps_api": 6,
+      "capabilities": [],
+      "channel": "stable",
+      "date": "2026-12-22",
+      "files": [
+        {
           "name": "ubiquiti-bullet-m2-0.1.2-sysupgrade.bin",
           "role": "update",
           "sha256": "3a78edb9fa63c7623ea5d822b64fbd4e1b6f297e73abf23a80abfa011b207f08",
@@ -62,5 +91,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 8
+  "sequence": 9
 }

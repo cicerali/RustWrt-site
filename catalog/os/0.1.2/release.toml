@@ -3,7 +3,7 @@ version = "0.1.2"
 date = "2026-12-22"
 channel = "stable"
 apps_api = 6
-hardware_tested = []
+hardware_tested = ["xiaomi-mi-4a-gigabit", "ubiquiti-bullet-m2"]
 
 [capabilities]
 "zyxel-vmg8623-t50b" = ["tun"]

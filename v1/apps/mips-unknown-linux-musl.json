@@ -26,20 +26,20 @@
             "en": "Choose a block list, and names never to block",
             "tr": "Engel listesini ve asla engellenmeyecek adları seçin"
           },
-          "height": 800,
+          "height": 1188,
           "lang": "en",
-          "path": "media/adblock/settings-en-fb52cc34916f.png",
-          "width": 1280
+          "path": "media/adblock/settings-en-8384bb0f15a0.png",
+          "width": 1350
         },
         {
           "caption": {
             "en": "Choose a block list, and names never to block",
             "tr": "Engel listesini ve asla engellenmeyecek adları seçin"
           },
-          "height": 800,
+          "height": 1188,
           "lang": "tr",
-          "path": "media/adblock/settings-tr-317b1265b4f4.png",
-          "width": 1280
+          "path": "media/adblock/settings-tr-d4e656ce5459.png",
+          "width": 1350
         }
       ],
       "versions": [
@@ -86,20 +86,20 @@
             "en": "Choose who answers your DNS questions",
             "tr": "DNS sorularınızı kimin yanıtlayacağını seçin"
           },
-          "height": 800,
+          "height": 864,
           "lang": "en",
-          "path": "media/doh/settings-en-f9e1370e0649.png",
-          "width": 1280
+          "path": "media/doh/settings-en-fb30d2432bb3.png",
+          "width": 1350
         },
         {
           "caption": {
             "en": "Choose who answers your DNS questions",
             "tr": "DNS sorularınızı kimin yanıtlayacağını seçin"
           },
-          "height": 800,
+          "height": 864,
           "lang": "tr",
-          "path": "media/doh/settings-tr-abe3ffd069cb.png",
-          "width": 1280
+          "path": "media/doh/settings-tr-3b1e935823f1.png",
+          "width": 1350
         }
       ],
       "versions": [
@@ -146,20 +146,20 @@
             "en": "Load your VPN provider's profile, choose what goes through it",
             "tr": "VPN sağlayıcınızın profilini yükleyin, VPN'den neyin geçeceğini seçin"
           },
-          "height": 800,
+          "height": 1241,
           "lang": "en",
-          "path": "media/openvpn/settings-en-184dde55fa22.png",
-          "width": 1280
+          "path": "media/openvpn/settings-en-a7de130ab913.png",
+          "width": 1350
         },
         {
           "caption": {
             "en": "Load your VPN provider's profile, choose what goes through it",
             "tr": "VPN sağlayıcınızın profilini yükleyin, VPN'den neyin geçeceğini seçin"
           },
-          "height": 800,
+          "height": 1241,
           "lang": "tr",
-          "path": "media/openvpn/settings-tr-77e75c0d2ec2.png",
-          "width": 1280
+          "path": "media/openvpn/settings-tr-2c83cde6c3ab.png",
+          "width": 1350
         }
       ],
       "versions": [
@@ -224,5 +224,5 @@
   ],
   "expires": "2027-12-22",
   "schema": 1,
-  "sequence": 5
+  "sequence": 6
 }

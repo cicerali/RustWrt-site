@@ -25,7 +25,7 @@
           "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.3/xiaomi-mi-4a-gigabit-0.1.3.uImage"
         }
       ],
-      "hardware_tested": false,
+      "hardware_tested": true,
       "notes": {
         "en": "The router reaches the download site from networks that filter it.\n\n**Fixed:** on some networks (several in Turkey) the connection to the download site was cut, so a check took about\n30 seconds and read the lists from the GitHub copy instead. The router now opens its secure connections in a way these\nfilters let through: the check takes about a second. Nothing else changes, and the lists and files are checked as\nbefore.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your\nsettings are kept. From 0.1.1, upload its update file there.\n",
         "tr": "Router indirme sitesine, siteyi filtreleyen ağlardan da ulaşır.\n\n**Düzeltilen:** bazı ağlarda (Türkiye'deki birkaçında) indirme sitesine bağlantı kesiliyordu; bu yüzden bir kontrol\nyaklaşık 30 saniye sürüyor ve listeler GitHub'daki kopyadan okunuyordu. Router güvenli bağlantılarını artık bu filtrelerin\ngeçirdiği bir biçimde açıyor: kontrol yaklaşık bir saniye sürer. Başka bir şey değişmez; listeler ve dosyalar eskisi gibi\ndoğrulanır.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız\nkorunur. 0.1.1'den güncelleme dosyasını aynı yerden yükleyin.\n"
@@ -97,5 +97,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 9
+  "sequence": 10
 }

@@ -2,6 +2,7 @@
 id = "vim"
 license = "MIT OR Apache-2.0"
 kind = "command"
+category = "tools"
 
 [name]
 en = "Vi / Vim editor"

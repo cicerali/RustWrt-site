@@ -241,7 +241,7 @@ ${rows ? `<div class="table"><table><thead><tr><th>${T('app.router')}</th><th>${
 <h3>${T('app.install')}</h3><p>${T('app.install.steps')}</p>
 </section>
 ${a.about[lang] || a.about.en ? `<section><h2>${T('app.about')}</h2>${md(pick(a.about, lang))}</section>` : ''}
-<p class="meta">${T('app.license')}: ${esc(a.license)}${a.homepage ? ` · <a href="${esc(a.homepage)}">${T('app.homepage')}</a>` : ''}</p>
+<p class="meta">${T('app.category')}: ${T(`category.${a.category}`)} · ${T('app.license')}: ${esc(a.license)}${a.homepage ? ` · <a href="${esc(a.homepage)}">${T('app.homepage')}</a>` : ''}</p>
 <section><h2>${T('app.versions')}</h2>${versions}</section>`;
   return page(lang, `/apps/${a.id}/`, pick(a.name, lang), body, { description: pick(a.description, lang) });
 }

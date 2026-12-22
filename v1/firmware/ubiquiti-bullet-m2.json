@@ -1,6 +1,6 @@
 {
   "board": "ubiquiti-bullet-m2",
-  "expires": "2027-12-21",
+  "expires": "2027-12-22",
   "releases": [
     {
       "apps_api": 6,
@@ -33,5 +33,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 3
+  "sequence": 4
 }

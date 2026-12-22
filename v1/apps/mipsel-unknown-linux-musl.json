@@ -2,6 +2,7 @@
   "abi": "mipsel-unknown-linux-musl",
   "apps": [
     {
+      "category": "privacy",
       "description": {
         "en": "Blocks ads and trackers for the whole network: names on a block list get no address from the router's DNS.",
         "tr": "Tüm ağ için reklamları ve izleyicileri engeller: engel listesindeki adlar yönlendiricinin DNS'inden adres almaz."
@@ -34,6 +35,7 @@
       ]
     },
     {
+      "category": "privacy",
       "description": {
         "en": "Sends the network's DNS questions to the provider encrypted, so nobody on the way sees or changes them.",
         "tr": "Ağdaki DNS sorgularını sağlayıcıya şifreli gönderir; yoldaki kimse sorulan adları göremez veya değiştiremez."
@@ -66,6 +68,7 @@
       ]
     },
     {
+      "category": "vpn",
       "description": {
         "en": "Connects the router to your VPN provider: every device on your network uses the VPN, with nothing to set up on them.",
         "tr": "Router'ı VPN sağlayıcınıza bağlar: ağınızdaki her cihaz, üzerinde hiçbir ayar yapmadan VPN'i kullanır."
@@ -100,6 +103,7 @@
       ]
     },
     {
+      "category": "tools",
       "description": {
         "en": "Minimal Vi / Vim text editor for the router shell (SSH and serial console).",
         "tr": "Yönlendirici kabuğu (SSH ve seri konsol) için küçük boyutlu Vi / Vim metin düzenleyicisi."
@@ -132,7 +136,7 @@
       ]
     }
   ],
-  "expires": "2027-12-21",
+  "expires": "2027-12-22",
   "schema": 1,
-  "sequence": 3
+  "sequence": 4
 }

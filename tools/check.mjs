@@ -8,7 +8,8 @@ import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, appFits, compareVersions, isReleaseVersion, readTrusted, signText, verifyText } from './lib.mjs';
+import { CATEGORIES, LANGS, ROOT, appFits, compareVersions, isReleaseVersion, readTrusted, signText, verifyText } from './lib.mjs';
+import { STRINGS } from './i18n.mjs';
 
 let failures = 0;
 function test(name, fn) {
@@ -35,6 +36,9 @@ test('an app fits only a router with a store, its ABI, enough API and the capabi
   assert.ok(appFits(v({ capabilities: ['tun'] }), dev, os));
   assert.ok(!appFits(v({ capabilities: ['tun'] }), dev, { ...os, capabilities: { r: [] } }));
   assert.ok(!appFits(v(), dev, null));
+});
+test('every app category has a name in every language', () => {
+  for (const lang of LANGS) for (const c of CATEGORIES) assert.ok(STRINGS[lang][`category.${c}`], `${lang}: category.${c}`);
 });
 test('a catalogue signature verifies only with its own context and key', () => {
   const { privateKey, publicKey } = crypto.generateKeyPairSync('ed25519');

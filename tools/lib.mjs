@@ -80,6 +80,9 @@ export const isReleaseVersion = (v) => /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(
 
 const FILE_ROLES = ['update', 'install', 'tool', 'source'];
 const CHANNELS = ['stable', 'testing'];
+/** An app's shelf in the store (`category` in app.toml, docs/58 section 4): the store's choice, not the package's. A
+ *  router shows a word it does not know as `other`, so a new one here needs no new firmware; name it in i18n.mjs. */
+export const CATEGORIES = ['network', 'privacy', 'vpn', 'storage', 'tools', 'other'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SHA = /^[0-9a-f]{64}$/;
 const NAME = /^[A-Za-z0-9][A-Za-z0-9._+-]*$/;
@@ -164,9 +167,10 @@ function loadApps() {
       };
     }).sort((x, y) => compareVersions(y.version, x.version));
     if (!versions.length) fail(`${where}: no version`);
+    if (!CATEGORIES.includes(a.category)) fail(`${where}: category must be one of ${CATEGORIES.join(', ')}`);
     return {
       id, name: texts(a.name, `${where} name`), description: texts(a.description, `${where} description`),
-      license: a.license, homepage: a.homepage || null, kind: a.kind || 'service',
+      license: a.license, homepage: a.homepage || null, kind: a.kind || 'service', category: a.category,
       about: markdownFiles(path.join(dir, id, 'about'), where, true), versions,
     };
   }).sort((a, b) => a.id.localeCompare(b.id));
@@ -273,7 +277,7 @@ export function catalogFiles(cat) {
   for (const abi of [...new Set(cat.devices.filter((d) => d.app_store).map((d) => d.abi))].sort()) {
     const apps = cat.apps.map((a) => ({
       id: a.id, name: a.name, description: a.description, license: a.license, homepage: a.homepage,
-      page: `${cat.site.base_url}/apps/${a.id}/`,
+      page: `${cat.site.base_url}/apps/${a.id}/`, category: a.category,
       versions: a.versions.filter((v) => v.files.some((f) => f.abi === abi)).map((v) => ({
         version: v.version, date: v.date, api: v.api, capabilities: v.capabilities, notes: v.notes,
         file: (({ abi: _, ...f }) => f)(v.files.find((f) => f.abi === abi)),

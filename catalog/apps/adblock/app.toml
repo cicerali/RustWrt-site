@@ -2,6 +2,7 @@
 id = "adblock"
 license = "MIT OR Apache-2.0"
 kind = "service"
+category = "privacy"
 
 [name]
 en = "Ad blocker"

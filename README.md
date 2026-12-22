@@ -17,7 +17,8 @@ catalog/                 the source of everything, edited by hand or by tools/pu
   site.toml              the site's address; the catalogue's sequence and expiry (written by catalog.mjs sign)
   devices/<board>.toml   a router: name, ABI, app store, specs; <board>.<lang>.md is its install guide
   os/<version>/          an OS release: release.toml (files, boards, channel) and notes.<lang>.md
-  apps/<id>/             an app: app.toml; <version>/release.toml and notes.<lang>.md per version
+  apps/<id>/             an app: app.toml (its store category is set here by hand); <version>/release.toml and
+                         notes.<lang>.md per version
   keys/                  the public keys routers trust (firmware, apps)
 v1/                      the signed catalogue routers read, generated from catalog/ (never edited by hand)
 site/                    stylesheet, icon, images, Cloudflare headers: copied as they are

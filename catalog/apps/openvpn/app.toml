@@ -3,7 +3,6 @@ id = "openvpn"
 license = "GPL-2.0-only AND (MIT OR Apache-2.0)"
 homepage = "https://openvpn.net/community/"
 kind = "service"
-category = "vpn"
 
 [name]
 en = "OpenVPN client"

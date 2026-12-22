@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { marked } from 'marked';
-import { CATALOG, GITHUB_REPO, LANGS, ROOT, appForDevice, latestOs, minimumOs, readTrusted } from './lib.mjs';
+import { CATALOG, GITHUB_REPO, LANGS, ROOT, appForDevice, latestOs, mediaPath, minimumOs, readTrusted, screenshotsFor } from './lib.mjs';
 import { loadCatalog } from './lib.mjs';
 import { t } from './i18n.mjs';
 
@@ -104,10 +104,14 @@ function deviceCard(lang, cat, d) {
 </a>`;
 }
 
+/** An app's icon (decoration: no alt text), when it has one. */
+const appIcon = (a, side) =>
+  a.icon ? `<img class="app-icon" src="/v1/${mediaPath(a.id, a.icon)}" alt="" width="${side}" height="${side}">` : '';
+
 function appCard(lang, cat, a) {
   const runs = cat.devices.filter((d) => appForDevice(cat, a, d));
   return `<a class="card" href="${url(lang, `/apps/${a.id}/`)}">
-<h3>${esc(pick(a.name, lang))}</h3>
+<h3>${appIcon(a, 40)}${esc(pick(a.name, lang))}</h3>
 <p>${esc(pick(a.description, lang))}</p>
 <p class="meta">${esc(a.versions[0].version)}${runs.length ? ` · ${esc(runs.map((d) => d.model).join(', '))}` : ''}</p>
 </a>`;
@@ -233,8 +237,13 @@ function appPage(lang, cat, a) {
 <h3>${esc(v.version)} <span class="meta">${esc(date(v.date, lang))}</span></h3>
 ${md(pick(v.notes, lang))}
 </article>`).join('');
-  const body = `<h1>${esc(pick(a.name, lang))}</h1>
+  const shots = screenshotsFor(a.screenshots, lang).map((s) => {
+    const src = `/v1/${mediaPath(a.id, s)}`, caption = esc(pick(s.caption, lang));
+    return `<figure><a href="${src}"><img src="${src}" alt="${caption}" width="${s.width}" height="${s.height}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`;
+  }).join('');
+  const body = `<h1>${appIcon(a, 56)}${esc(pick(a.name, lang))}</h1>
 <p class="lead">${esc(pick(a.description, lang))}</p>
+${shots ? `<section><h2>${T('app.screenshots')}</h2><div class="shots">${shots}</div></section>` : ''}
 ${a.kind === 'command' ? `<p>${T('app.kind.command')}</p>` : ''}
 <section class="box"><h2>${T('app.download')}</h2>
 ${rows ? `<div class="table"><table><thead><tr><th>${T('app.router')}</th><th>${T('app.version')}</th><th>${T('file.name')}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p>${T('app.fitsnone')}</p>`}

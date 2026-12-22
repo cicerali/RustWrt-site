@@ -2,7 +2,6 @@
 id = "doh"
 license = "MIT OR Apache-2.0"
 kind = "service"
-category = "privacy"
 
 [name]
 en = "Encrypted DNS (DNS over HTTPS)"

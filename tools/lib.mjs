@@ -80,7 +80,7 @@ export const isReleaseVersion = (v) => /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(
 
 const FILE_ROLES = ['update', 'install', 'tool', 'source'];
 const CHANNELS = ['stable', 'testing'];
-/** An app's shelf in the store (`category` in app.toml, docs/58 section 4): the store's choice, not the package's. A
+/** An app's shelf in the store (`category` in store.toml, docs/58 section 4): the store's choice, not the package's. A
  *  router shows a word it does not know as `other`, so a new one here needs no new firmware; name it in i18n.mjs. */
 export const CATEGORIES = ['network', 'privacy', 'vpn', 'storage', 'tools', 'other'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -140,6 +140,87 @@ function loadOs(devices) {
   }).sort((a, b) => compareVersions(b.version, a.version));
 }
 
+// ---- an app's pictures: an icon and screenshots (RustWrt docs/58 section 4) ----
+
+/** The limits of an app's pictures. They are decoration: the browser of whoever opens the store loads them from this
+ *  site (the router only passes their addresses on), and the install trusts only the signed catalogue and package. */
+export const MEDIA = {
+  /** A square icon, at least 64 px (shown at 40 px; 128 or 256 px looks sharp on every screen). */
+  iconMinSide: 64, iconMaxSide: 512, iconMaxBytes: 16 * 1024,
+  /** Screenshots of the app's page in the router's UI. */
+  screenshots: 6, shotMaxSide: 2000, shotMaxBytes: 400 * 1024,
+};
+
+/** The width and height of a PNG or WebP file, or null for anything else. */
+export function imageSize(b) {
+  if (b.length >= 24 && b.readUInt32BE(0) === 0x89504e47 && b.toString('latin1', 12, 16) === 'IHDR') {
+    return { type: 'png', width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  }
+  if (b.length >= 30 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const chunk = b.toString('latin1', 12, 16);
+    if (chunk === 'VP8 ') return { type: 'webp', width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+    if (chunk === 'VP8L') {
+      const bits = b.readUInt32LE(21);
+      return { type: 'webp', width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+    }
+    if (chunk === 'VP8X') return { type: 'webp', width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  }
+  return null;
+}
+
+/** A picture of the app's folder: a .png or .webp file named in app.toml. */
+function picture(dir, file, where) {
+  if (typeof file !== 'string' || !/^[a-z0-9][a-z0-9_/-]*\.(png|webp)$/.test(file)) {
+    fail(`${where}: ${file}: a .png or .webp file in the app's folder (lowercase letters, digits, - _ /)`);
+  }
+  const source = path.join(dir, file);
+  if (!fs.existsSync(source)) fail(`${where}: ${file} is missing`);
+  const bytes = fs.readFileSync(source);
+  const size = imageSize(bytes);
+  if (!size || `.${size.type}` !== path.extname(file)) fail(`${where}: ${file} is not the PNG or WebP its name says`);
+  const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+  return { source, file, bytes: bytes.length, width: size.width, height: size.height, sha256 };
+}
+
+/** The icon and screenshots app.toml names, checked against MEDIA. */
+function loadPictures(dir, a, where) {
+  const icon = a.icon === undefined ? null : picture(dir, a.icon, `${where} icon`);
+  if (icon) {
+    if (icon.width !== icon.height) fail(`${where}: the icon must be square (${icon.width}x${icon.height})`);
+    if (icon.width < MEDIA.iconMinSide || icon.width > MEDIA.iconMaxSide) fail(`${where}: the icon must be ${MEDIA.iconMinSide} to ${MEDIA.iconMaxSide} px`);
+    if (icon.bytes > MEDIA.iconMaxBytes) fail(`${where}: the icon is ${icon.bytes} bytes, at most ${MEDIA.iconMaxBytes}`);
+  }
+  const shots = a.screenshots || [];
+  if (shots.length > MEDIA.screenshots) fail(`${where}: at most ${MEDIA.screenshots} screenshots`);
+  const screenshots = shots.map((s, i) => {
+    const w = `${where} screenshots[${i}]`;
+    const p = picture(dir, s.file, w);
+    if (Math.max(p.width, p.height) > MEDIA.shotMaxSide) fail(`${w}: at most ${MEDIA.shotMaxSide} px on a side`);
+    if (p.bytes > MEDIA.shotMaxBytes) fail(`${w}: ${p.bytes} bytes, at most ${MEDIA.shotMaxBytes}`);
+    if (s.lang !== undefined && !LANGS.includes(s.lang)) fail(`${w}: lang must be one of ${LANGS.join(', ')}`);
+    return { ...p, lang: s.lang || null, caption: texts(s.caption, `${w} caption`) };
+  });
+  return { icon, screenshots };
+}
+
+/** Where a picture is published, under v1/: named after its content, so that it can be cached for good and a new
+ *  picture never mixes with an old catalogue. */
+export const mediaPath = (id, p) => `media/${id}/${path.basename(p.file).replace(/\.[a-z]+$/, '')}-${p.sha256.slice(0, 12)}${path.extname(p.file)}`;
+
+/** The screenshots shown in `lang`, in their order: those for that language and those for every language; when there
+ *  are none, the English ones. The router's UI uses the same rule (RustWrt ui/src/lib/storeList.ts). */
+export function screenshotsFor(screenshots, lang) {
+  const shown = screenshots.filter((s) => !s.lang || s.lang === lang);
+  return shown.length ? shown : screenshots.filter((s) => s.lang === 'en');
+}
+
+/** The pictures of the catalogue: their path under the site's root (`v1/media/...`) -> their source file. */
+export function catalogMedia(cat) {
+  const out = {};
+  for (const a of cat.apps) for (const p of [a.icon, ...a.screenshots].filter(Boolean)) out[`v1/${mediaPath(a.id, p)}`] = p.source;
+  return out;
+}
+
 function loadApps() {
   const dir = path.join(CATALOG, 'apps');
   if (!fs.existsSync(dir)) return [];
@@ -147,7 +228,8 @@ function loadApps() {
     const where = `apps/${id}`;
     const a = readToml(path.join(dir, id, 'app.toml'));
     if (a.id !== id) fail(`${where}: id must match the folder name`);
-    const versions = fs.readdirSync(path.join(dir, id)).filter((v) => fs.statSync(path.join(dir, id, v)).isDirectory()).map((v) => {
+    // the folders of an app are its versions, except media/ (its pictures, store.toml)
+    const versions = fs.readdirSync(path.join(dir, id)).filter((v) => v !== 'media' && fs.statSync(path.join(dir, id, v)).isDirectory()).map((v) => {
       const w = `${where}/${v}`;
       const r = readToml(path.join(dir, id, v, 'release.toml'));
       if (r.version !== v || !isReleaseVersion(v)) fail(`${w}: version must be the folder name and a plain version`);
@@ -167,10 +249,15 @@ function loadApps() {
       };
     }).sort((x, y) => compareVersions(y.version, x.version));
     if (!versions.length) fail(`${where}: no version`);
-    if (!CATEGORIES.includes(a.category)) fail(`${where}: category must be one of ${CATEGORIES.join(', ')}`);
+    // the store's own listing, written by hand; app.toml is written by publish.mjs from the manifest
+    if (!fs.existsSync(path.join(dir, id, 'store.toml'))) fail(`${where}: store.toml is missing (the store's listing: category, icon, screenshots)`);
+    const s = readToml(path.join(dir, id, 'store.toml'));
+    if (!CATEGORIES.includes(s.category)) fail(`${where}/store.toml: category must be one of ${CATEGORIES.join(', ')}`);
+    const { icon, screenshots } = loadPictures(path.join(dir, id), s, `${where}/store.toml`);
     return {
       id, name: texts(a.name, `${where} name`), description: texts(a.description, `${where} description`),
-      license: a.license, homepage: a.homepage || null, kind: a.kind || 'service', category: a.category,
+      license: a.license, homepage: a.homepage || null, kind: a.kind || 'service', category: s.category,
+      icon, screenshots,
       about: markdownFiles(path.join(dir, id, 'about'), where, true), versions,
     };
   }).sort((a, b) => a.id.localeCompare(b.id));
@@ -278,6 +365,11 @@ export function catalogFiles(cat) {
     const apps = cat.apps.map((a) => ({
       id: a.id, name: a.name, description: a.description, license: a.license, homepage: a.homepage,
       page: `${cat.site.base_url}/apps/${a.id}/`, category: a.category,
+      // relative to v1/: a router resolves them against the address it read the catalogue from
+      ...(a.icon ? { icon: { path: mediaPath(a.id, a.icon), width: a.icon.width, height: a.icon.height } } : {}),
+      ...(a.screenshots.length ? { screenshots: a.screenshots.map((s) => ({
+        path: mediaPath(a.id, s), width: s.width, height: s.height, caption: s.caption, ...(s.lang ? { lang: s.lang } : {}),
+      })) } : {}),
       versions: a.versions.filter((v) => v.files.some((f) => f.abi === abi)).map((v) => ({
         version: v.version, date: v.date, api: v.api, capabilities: v.capabilities, notes: v.notes,
         file: (({ abi: _, ...f }) => f)(v.files.find((f) => f.abi === abi)),

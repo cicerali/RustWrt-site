@@ -1,7 +1,17 @@
 # Cloudflare Pages response headers. The catalogue is read by routers and by router web pages on other origins.
-/v1/*
+/v1/devices.json
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
+/v1/apps/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+/v1/firmware/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300
+# an app's pictures, shown by router web pages: named after their content, so cached for good
+/v1/media/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
 /keys/*
   Access-Control-Allow-Origin: *
   Content-Type: text/plain; charset=utf-8

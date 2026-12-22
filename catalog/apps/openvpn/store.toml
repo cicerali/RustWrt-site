@@ -1,0 +1,15 @@
+# The store's listing of the app, written by hand (README.md); app.toml is written by tools/publish.mjs.
+category = "vpn"
+icon = "media/icon.png"
+
+[[screenshots]]
+file = "media/settings-en.png"
+lang = "en"
+caption.en = "Load your VPN provider's profile, choose what goes through it"
+caption.tr = "VPN sağlayıcınızın profilini yükleyin, VPN'den neyin geçeceğini seçin"
+
+[[screenshots]]
+file = "media/settings-tr.png"
+lang = "tr"
+caption.en = "Load your VPN provider's profile, choose what goes through it"
+caption.tr = "VPN sağlayıcınızın profilini yükleyin, VPN'den neyin geçeceğini seçin"

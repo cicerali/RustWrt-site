@@ -17,14 +17,37 @@ catalog/                 the source of everything, edited by hand or by tools/pu
   site.toml              the site's address; the catalogue's sequence and expiry (written by catalog.mjs sign)
   devices/<board>.toml   a router: name, ABI, app store, specs; <board>.<lang>.md is its install guide
   os/<version>/          an OS release: release.toml (files, boards, channel) and notes.<lang>.md
-  apps/<id>/             an app: app.toml (its store category is set here by hand); <version>/release.toml and
-                         notes.<lang>.md per version
+  apps/<id>/             an app: app.toml (written by publish.mjs from its manifest), store.toml and media/ (the
+                         store's listing, by hand), <version>/release.toml and notes.<lang>.md per version
   keys/                  the public keys routers trust (firmware, apps)
 v1/                      the signed catalogue routers read, generated from catalog/ (never edited by hand)
 site/                    stylesheet, icon, images, Cloudflare headers: copied as they are
 tools/                   the code: lib.mjs (rules), build.mjs (pages), catalog.mjs (sign, check),
                          publish.mjs (a release), check.mjs (tests), serve.mjs (local preview)
 ```
+
+## An app's listing in the store
+
+`catalog/apps/<id>/store.toml` is the store's own listing of an app, written by hand (`publish.mjs` never touches it;
+a new app needs one before it is published):
+
+```toml
+category = "privacy"              # network, privacy, vpn, storage, tools or other (tools/lib.mjs CATEGORIES)
+icon = "media/icon.png"           # optional
+
+[[screenshots]]                   # optional, at most 6, in the order shown
+file = "media/settings-tr.png"
+lang = "tr"                       # optional: shown only to that language (else to every language)
+caption.en = "The settings page"
+caption.tr = "Ayarlar sayfası"
+```
+
+The pictures are PNG or WebP files in the app's `media/` folder (tools/lib.mjs `MEDIA`): a square icon of 64 to 512 px
+and at most 16 KB (256 px is sharp everywhere), screenshots of at most 2000 px on a side and 400 KB. Keep the icon's
+source (`media/icon.svg`) next to it. `catalog.mjs sign` publishes them under `v1/media/<id>/`, named after their
+content, and the catalogue names them with their size. They are decoration: the browser of whoever opens a router's
+store loads them from this site (the router passes only their addresses on, without a referrer), while the install
+trusts only the signed catalogue and the signed package.
 
 ## Commands
 

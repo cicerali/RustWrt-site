@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- RustWrt app icon: a rounded square in the app's colour, a white line glyph (stroke 16, round ends) -->
+  <rect width="256" height="256" rx="56" fill="#c92a2a"/>
+  <g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- a shield with a bar: blocked -->
+    <path d="M128 44 L196 70 V126 C196 170 166 198 128 212 C90 198 60 170 60 126 V70 Z"/>
+    <path d="M96 128 H160"/>
+  </g>
+</svg>

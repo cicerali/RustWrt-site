@@ -1,0 +1,3 @@
+# The store's listing of the app, written by hand (README.md); app.toml is written by tools/publish.mjs.
+category = "tools"
+icon = "media/icon.png"

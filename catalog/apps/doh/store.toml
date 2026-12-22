@@ -1,0 +1,15 @@
+# The store's listing of the app, written by hand (README.md); app.toml is written by tools/publish.mjs.
+category = "privacy"
+icon = "media/icon.png"
+
+[[screenshots]]
+file = "media/settings-en.png"
+lang = "en"
+caption.en = "Choose who answers your DNS questions"
+caption.tr = "DNS sorularınızı kimin yanıtlayacağını seçin"
+
+[[screenshots]]
+file = "media/settings-tr.png"
+lang = "tr"
+caption.en = "Choose who answers your DNS questions"
+caption.tr = "DNS sorularınızı kimin yanıtlayacağını seçin"

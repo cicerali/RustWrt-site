@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- RustWrt app icon: a rounded square in the app's colour, a white line glyph (stroke 16, round ends) -->
+  <rect width="256" height="256" rx="56" fill="#2b8a3e"/>
+  <g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- a text window with lines and a block cursor: an editor -->
+    <rect x="44" y="52" width="168" height="152" rx="16"/>
+    <path d="M76 96 H148 M76 128 H180 M76 160 H108"/>
+  </g>
+  <rect x="122" y="146" width="22" height="30" rx="3" fill="#fff"/>
+</svg>

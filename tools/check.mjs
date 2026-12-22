@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CATEGORIES, LANGS, ROOT, appFits, compareVersions, isReleaseVersion, readTrusted, signText, verifyText } from './lib.mjs';
+import { CATEGORIES, LANGS, ROOT, appFits, imageSize, screenshotsFor, compareVersions, isReleaseVersion, readTrusted, signText, verifyText } from './lib.mjs';
 import { STRINGS } from './i18n.mjs';
 
 let failures = 0;
@@ -39,6 +39,27 @@ test('an app fits only a router with a store, its ABI, enough API and the capabi
 });
 test('every app category has a name in every language', () => {
   for (const lang of LANGS) for (const c of CATEGORIES) assert.ok(STRINGS[lang][`category.${c}`], `${lang}: category.${c}`);
+});
+test('a picture is a PNG or a WebP whose size is read from its header', () => {
+  const png = Buffer.alloc(32);
+  png.writeUInt32BE(0x89504e47, 0); png.writeUInt32BE(0x0d0a1a0a, 4); png.write('IHDR', 12, 'latin1');
+  png.writeUInt32BE(256, 16); png.writeUInt32BE(128, 20);
+  assert.deepEqual(imageSize(png), { type: 'png', width: 256, height: 128 });
+  const webp = (chunk, fill) => { const b = Buffer.alloc(32); b.write('RIFF', 0, 'latin1'); b.write('WEBP', 8, 'latin1'); b.write(chunk, 12, 'latin1'); fill(b); return b; };
+  assert.deepEqual(imageSize(webp('VP8 ', (b) => { b.writeUInt16LE(640, 26); b.writeUInt16LE(400, 28); })), { type: 'webp', width: 640, height: 400 });
+  // VP8L: 14 bits of width - 1, then 14 bits of height - 1
+  assert.deepEqual(imageSize(webp('VP8L', (b) => b.writeUInt32LE((255) | (99 << 14), 21))), { type: 'webp', width: 256, height: 100 });
+  assert.deepEqual(imageSize(webp('VP8X', (b) => { b.writeUIntLE(1279, 24, 3); b.writeUIntLE(799, 27, 3); })), { type: 'webp', width: 1280, height: 800 });
+  assert.equal(imageSize(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>')), null);
+  assert.equal(imageSize(Buffer.alloc(8)), null);
+});
+test('screenshots shown in a language: its own and the untagged ones, else the English ones', () => {
+  const s = (file, lang) => ({ file, lang: lang || null });
+  const ids = (list, lang) => screenshotsFor(list, lang).map((x) => x.file);
+  assert.deepEqual(ids([s('a', 'en'), s('b', 'tr'), s('c')], 'tr'), ['b', 'c']);
+  assert.deepEqual(ids([s('a', 'en'), s('b', 'tr'), s('c')], 'en'), ['a', 'c']);
+  assert.deepEqual(ids([s('a', 'en'), s('b', 'tr')], 'de'), ['a'], 'no German ones: the English ones');
+  assert.deepEqual(ids([], 'tr'), []);
 });
 test('a catalogue signature verifies only with its own context and key', () => {
   const { privateKey, publicKey } = crypto.generateKeyPairSync('ed25519');

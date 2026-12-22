@@ -5,9 +5,9 @@
 //   node tools/publish.mjs os  --version 0.1.1 --rustwrt ../RustWrt [--images <dir>] [--source <gpl tar>] [options]
 //       <dir>/<board>/<board>-sysupgrade.bin and the board's install file (default: ../RustWrt/build)
 //   node tools/publish.mjs app --id adblock --version 0.1.5 --apps ../RustWrt-apps --rustwrt ../RustWrt
-//                              [--packages <dir>] [--source <tar>] [--category <shelf>] [options]
+//                              [--packages <dir>] [--source <tar>] [options]
 //       <dir>/<abi>/<id>-<version>.rwa for each ABI with an app store (default: ../RustWrt-apps/dist)
-//       --category: the app's shelf in the store (lib.mjs CATEGORIES); needed only for an app new to the catalogue
+//       an app new to the catalogue needs catalog/apps/<id>/store.toml first (its category; README.md)
 //
 // options: --dry-run (check and write nothing), --no-upload (write the catalogue entry, upload nothing),
 //          --firmware-key <file> --app-key <file> (sign the catalogue afterwards)
@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parse as parseToml } from 'smol-toml';
-import { CATALOG, CATEGORIES, GITHUB_REPO, ROOT, fail, isReleaseVersion, loadCatalog, sha256File } from './lib.mjs';
+import { CATALOG, GITHUB_REPO, ROOT, fail, isReleaseVersion, loadCatalog, sha256File } from './lib.mjs';
 
 const args = process.argv.slice(2);
 const kind = args[0];
@@ -254,6 +254,8 @@ function publishApp() {
   const tr = changelogSection(path.join(apps, id, 'CHANGELOG.tr.md'), version);
   const cat = loadCatalog();
   const keys = path.join(CATALOG, 'keys/app-keys');
+  // the store's listing is written by hand, before anything is uploaded
+  if (!fs.existsSync(path.join(dir, 'store.toml'))) fail(`write ${path.relative(ROOT, path.join(dir, 'store.toml'))} first: its category (README.md)`);
 
   const work = fs.mkdtempSync(path.join(os.tmpdir(), `rustwrt-${tag}-`));
   const files = [], staged = [];
@@ -289,15 +291,12 @@ function publishApp() {
   const name = manifest.name;
   upload(tag, `${name} ${version}`, `${en.text}\nWhich file for which router, and how to install: ${cat.site.base_url}/apps/${id}/\n`, staged, false);
 
-  // the shelf is the store's choice: kept from the app's entry, or given for a new app
-  const category = opt('category') || cat.apps.find((a) => a.id === id)?.category;
-  if (!CATEGORIES.includes(category)) fail(`--category must be one of ${CATEGORIES.join(', ')} for an app new to the catalogue`);
   const trText = manifest.text?.tr || {};
   const isCommand = manifest.command && !manifest.service;
   writeText(path.join(dir, 'app.toml'), [
     `# Written by tools/publish.mjs from ${id}/manifest.toml of the latest release.`,
     `id = ${q(id)}`, `license = ${q(manifest.license)}`, ...(manifest.homepage ? [`homepage = ${q(manifest.homepage)}`] : []),
-    `kind = ${q(isCommand ? 'command' : 'service')}`, `category = ${q(category)}`, '',
+    `kind = ${q(isCommand ? 'command' : 'service')}`, '',
     '[name]', `en = ${q(manifest.name)}`, ...(trText.name ? [`tr = ${q(trText.name)}`] : []), '',
     '[description]', `en = ${q(manifest.description)}`, ...(trText.description ? [`tr = ${q(trText.description)}`] : []), '',
   ].join('\n'));

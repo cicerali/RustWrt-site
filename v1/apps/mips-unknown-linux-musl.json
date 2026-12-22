@@ -8,6 +8,11 @@
         "tr": "Tüm ağ için reklamları ve izleyicileri engeller: engel listesindeki adlar yönlendiricinin DNS'inden adres almaz."
       },
       "homepage": null,
+      "icon": {
+        "height": 256,
+        "path": "media/adblock/icon-6e4d41121e4d.png",
+        "width": 256
+      },
       "id": "adblock",
       "license": "MIT OR Apache-2.0",
       "name": {
@@ -15,6 +20,28 @@
         "tr": "Reklam engelleyici"
       },
       "page": "https://rustwrt-os.pages.dev/apps/adblock/",
+      "screenshots": [
+        {
+          "caption": {
+            "en": "Choose a block list, and names never to block",
+            "tr": "Engel listesini ve asla engellenmeyecek adları seçin"
+          },
+          "height": 800,
+          "lang": "en",
+          "path": "media/adblock/settings-en-fb52cc34916f.png",
+          "width": 1280
+        },
+        {
+          "caption": {
+            "en": "Choose a block list, and names never to block",
+            "tr": "Engel listesini ve asla engellenmeyecek adları seçin"
+          },
+          "height": 800,
+          "lang": "tr",
+          "path": "media/adblock/settings-tr-317b1265b4f4.png",
+          "width": 1280
+        }
+      ],
       "versions": [
         {
           "api": 4,
@@ -41,6 +68,11 @@
         "tr": "Ağdaki DNS sorgularını sağlayıcıya şifreli gönderir; yoldaki kimse sorulan adları göremez veya değiştiremez."
       },
       "homepage": null,
+      "icon": {
+        "height": 256,
+        "path": "media/doh/icon-3c3f09d71e9c.png",
+        "width": 256
+      },
       "id": "doh",
       "license": "MIT OR Apache-2.0",
       "name": {
@@ -48,6 +80,28 @@
         "tr": "Şifreli DNS (DNS over HTTPS)"
       },
       "page": "https://rustwrt-os.pages.dev/apps/doh/",
+      "screenshots": [
+        {
+          "caption": {
+            "en": "Choose who answers your DNS questions",
+            "tr": "DNS sorularınızı kimin yanıtlayacağını seçin"
+          },
+          "height": 800,
+          "lang": "en",
+          "path": "media/doh/settings-en-f9e1370e0649.png",
+          "width": 1280
+        },
+        {
+          "caption": {
+            "en": "Choose who answers your DNS questions",
+            "tr": "DNS sorularınızı kimin yanıtlayacağını seçin"
+          },
+          "height": 800,
+          "lang": "tr",
+          "path": "media/doh/settings-tr-abe3ffd069cb.png",
+          "width": 1280
+        }
+      ],
       "versions": [
         {
           "api": 3,
@@ -74,6 +128,11 @@
         "tr": "Router'ı VPN sağlayıcınıza bağlar: ağınızdaki her cihaz, üzerinde hiçbir ayar yapmadan VPN'i kullanır."
       },
       "homepage": "https://openvpn.net/community/",
+      "icon": {
+        "height": 256,
+        "path": "media/openvpn/icon-0d9f8fbe06a4.png",
+        "width": 256
+      },
       "id": "openvpn",
       "license": "GPL-2.0-only AND (MIT OR Apache-2.0)",
       "name": {
@@ -81,6 +140,28 @@
         "tr": "OpenVPN istemcisi"
       },
       "page": "https://rustwrt-os.pages.dev/apps/openvpn/",
+      "screenshots": [
+        {
+          "caption": {
+            "en": "Load your VPN provider's profile, choose what goes through it",
+            "tr": "VPN sağlayıcınızın profilini yükleyin, VPN'den neyin geçeceğini seçin"
+          },
+          "height": 800,
+          "lang": "en",
+          "path": "media/openvpn/settings-en-184dde55fa22.png",
+          "width": 1280
+        },
+        {
+          "caption": {
+            "en": "Load your VPN provider's profile, choose what goes through it",
+            "tr": "VPN sağlayıcınızın profilini yükleyin, VPN'den neyin geçeceğini seçin"
+          },
+          "height": 800,
+          "lang": "tr",
+          "path": "media/openvpn/settings-tr-77e75c0d2ec2.png",
+          "width": 1280
+        }
+      ],
       "versions": [
         {
           "api": 6,
@@ -109,6 +190,11 @@
         "tr": "Yönlendirici kabuğu (SSH ve seri konsol) için küçük boyutlu Vi / Vim metin düzenleyicisi."
       },
       "homepage": null,
+      "icon": {
+        "height": 256,
+        "path": "media/vim/icon-8f1504e2463c.png",
+        "width": 256
+      },
       "id": "vim",
       "license": "MIT OR Apache-2.0",
       "name": {
@@ -138,5 +224,5 @@
   ],
   "expires": "2027-12-22",
   "schema": 1,
-  "sequence": 4
+  "sequence": 5
 }

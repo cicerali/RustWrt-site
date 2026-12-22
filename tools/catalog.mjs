@@ -7,7 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { CATALOG, ROOT, catalogFiles, loadCatalog, readTrusted, sigKind, signText, verifyText } from './lib.mjs';
+import { CATALOG, ROOT, catalogFiles, catalogMedia, loadCatalog, readTrusted, sigKind, signText, verifyText } from './lib.mjs';
 
 function arg(name) {
   const i = process.argv.indexOf(name);
@@ -37,6 +37,10 @@ function sign() {
     const kind = sigKind(p);
     if (kind) fs.writeFileSync(path.join(ROOT, p + '.sig'), signText(kind, text, keys[kind]));
   }
+  for (const [p, source] of Object.entries(catalogMedia(cat))) {
+    fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true });
+    fs.copyFileSync(source, path.join(ROOT, p));
+  }
   writeSiteToml(cat.site);
   // a key that is not the one routers trust would make every router refuse the catalogue: check before anyone sees it
   const problems = check();
@@ -48,6 +52,7 @@ function sign() {
 export function check() {
   const cat = loadCatalog();
   const want = catalogFiles(cat);
+  const media = catalogMedia(cat);
   const trusted = { firmware: readTrusted(path.join(CATALOG, 'keys/firmware-keys')), apps: readTrusted(path.join(CATALOG, 'keys/app-keys')) };
   const problems = [];
   const have = new Set();
@@ -66,7 +71,12 @@ export function check() {
     const v = verifyText(kind, text, fs.readFileSync(file + '.sig', 'utf8'), trusted[kind]);
     if (!v.ok) problems.push(`${p}.sig: ${v.why}`);
   }
-  for (const p of have) if (!want[p] && !(p.endsWith('.sig') && want[p.slice(0, -4)])) problems.push(`${p}: not part of the catalogue`);
+  for (const [p, source] of Object.entries(media)) {
+    const file = path.join(ROOT, p);
+    if (!fs.existsSync(file)) problems.push(`${p}: missing (run: node tools/catalog.mjs sign ...)`);
+    else if (!fs.readFileSync(file).equals(fs.readFileSync(source))) problems.push(`${p}: not its source file (sign again)`);
+  }
+  for (const p of have) if (!want[p] && !media[p] && !(p.endsWith('.sig') && want[p.slice(0, -4)])) problems.push(`${p}: not part of the catalogue`);
   return problems;
 }
 

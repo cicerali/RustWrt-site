@@ -1,7 +1,45 @@
 {
   "board": "zyxel-vmg8623-t50b",
-  "expires": "2027-12-22",
+  "expires": "2027-12-23",
   "releases": [
+    {
+      "apps_api": 6,
+      "capabilities": [
+        "tun"
+      ],
+      "channel": "stable",
+      "date": "2026-12-23",
+      "files": [
+        {
+          "name": "zyxel-vmg8623-t50b-0.1.4-sysupgrade.bin",
+          "role": "update",
+          "sha256": "796e3448de60258776d96719d78026e8c0a81504af4d1ff675a46e9853da758a",
+          "size": 5349996,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.4/zyxel-vmg8623-t50b-0.1.4-sysupgrade.bin"
+        },
+        {
+          "name": "zyxel-vmg8623-t50b-0.1.4-tclinux.trx",
+          "role": "install",
+          "sha256": "4d003af16f063cfd92486a00e54a8fc9697c0fc3887bfb852ace1c8d0474d7d2",
+          "size": 5349740,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.4/zyxel-vmg8623-t50b-0.1.4-tclinux.trx"
+        },
+        {
+          "name": "zyxel-multiboot.py",
+          "role": "tool",
+          "sha256": "f64b69184ce78f9d0c13998f6cba0e0a41dbd73ca9b25b4080c1a99fc2e4af8e",
+          "size": 15181,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.4/zyxel-multiboot.py"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "Games and video calls stay smooth while someone else downloads (Mi 4A and Zyxel VMG8623-T50B).\n\n**New: \"Smooth internet for gaming and video calls\" (SQM)**, a card on the Internet page. When the connection is full, everything else waits behind the big\ndownload. With SQM the router keeps that waiting line short and shares the speed fairly between your devices.\n- **Leave the speeds empty** and the router finds your line's speed by itself and follows it when it changes. For that it\n  sends small test packets to public DNS servers (Cloudflare, Google, Quad9, OpenDNS), only while the line is busy.\n- A big upload can be slow for its first few seconds while the router checks the speed again.\n- It is **off** until you switch it on.\n\n**Know before you switch it on:** the router's processor then handles every packet, so very fast lines get slower. The Mi 4A\nmanages about 220 Mbit/s with SQM, by cable. On a line of about 860 Mbit/s the delay added by a full download fell from 18 to 2-3 ms, and the\nspeed to about 220 Mbit/s. It is made for lines up to about 250 Mbit/s; on a faster one, switch it on when a game or a call\nmatters more than the download.\n\n**Zyxel VMG8623-T50B:** SQM has not been tried on this router yet, only in an emulator, and its highest speed with SQM is not\nknown.\n\n**Bullet M2:** this release brings no new features for it.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your settings are\nkept.\n",
+        "tr": "Başkası indirme yaparken oyunlar ve görüntülü görüşmeler akıcı kalır (Mi 4A ve Zyxel VMG8623-T50B).\n\n**Yeni: \"Oyun ve görüntülü görüşme için akıcı internet\" (SQM)**, İnternet sayfasında bir kart. Hat dolduğunda diğer her şey büyük indirmenin arkasında bekler. SQM ile\nrouter bu bekleme sırasını kısa tutar ve hızı cihazlarınız arasında adil paylaştırır.\n- **Hızları boş bırakın:** router hattınızın hızını kendisi bulur ve değiştiğinde ona uyar. Bunun için, yalnızca hat\n  yoğunken, herkese açık DNS sunucularına (Cloudflare, Google, Quad9, OpenDNS) küçük deneme paketleri gönderir.\n- Büyük bir yükleme, router hızı yeniden denerken ilk birkaç saniye yavaş olabilir.\n- Siz açana kadar **kapalıdır**.\n\n**Açmadan önce bilin:** SQM açıkken her paketi routerın işlemcisi işler, bu yüzden çok hızlı hatlar yavaşlar. Mi 4A, SQM ile\nkabloda yaklaşık 220 Mbit/s'e ulaşır. Yaklaşık 860 Mbit/s'lik bir hatta, tam hızda indirmenin eklediği gecikme 18 ms'den 2-3 ms'ye,\nhız ise yaklaşık 220 Mbit/s'e indi. SQM yaklaşık 250 Mbit/s'e kadar olan hatlar içindir; daha hızlı bir hatta, oyun ya da\ngörüşme indirmeden önemli olduğunda açın.\n\n**Zyxel VMG8623-T50B:** SQM bu routerda henüz denenmedi, yalnızca emülatörde çalıştırıldı; SQM ile ulaşabileceği en yüksek hız\nbilinmiyor.\n\n**Bullet M2:** bu sürüm ona yeni bir özellik getirmiyor.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız korunur.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.4/",
+      "version": "0.1.4"
+    },
     {
       "apps_api": 6,
       "capabilities": [
@@ -118,5 +156,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 10
+  "sequence": 11
 }

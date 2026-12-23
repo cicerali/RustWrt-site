@@ -11,6 +11,44 @@
       "date": "2026-12-23",
       "files": [
         {
+          "name": "zyxel-vmg8623-t50b-0.1.5-sysupgrade.bin",
+          "role": "update",
+          "sha256": "26f20c998999e49100514af4ad45ef7ccbff65bf8c17b5fc633bdb1f93d6a6b1",
+          "size": 5350408,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.5/zyxel-vmg8623-t50b-0.1.5-sysupgrade.bin"
+        },
+        {
+          "name": "zyxel-vmg8623-t50b-0.1.5-tclinux.trx",
+          "role": "install",
+          "sha256": "7ea56f6d6420581a7a82d2d875a222ecab4acfc21282b22767c8a8cfedeceaf2",
+          "size": 5350152,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.5/zyxel-vmg8623-t50b-0.1.5-tclinux.trx"
+        },
+        {
+          "name": "zyxel-multiboot.py",
+          "role": "tool",
+          "sha256": "f64b69184ce78f9d0c13998f6cba0e0a41dbd73ca9b25b4080c1a99fc2e4af8e",
+          "size": 15181,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.5/zyxel-multiboot.py"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "Faster uploads with SQM, \"Smooth internet for gaming and video calls\" (Mi 4A and Zyxel VMG8623-T50B).\n\n**Fixed:** when the router finds the line's speed by itself, it sometimes limited uploads far too much for a few seconds,\nbecause one or two of the servers it asks answered late. It now slows down only when nearly all of them do, which is the\nsign that your own line is full.\n\n**If you do not use SQM, or have a Bullet M2:** nothing changes for you in this release.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your settings are\nkept.\n",
+        "tr": "SQM (\"Oyun ve görüntülü görüşme için akıcı internet\") açıkken daha hızlı yükleme (Mi 4A ve Zyxel VMG8623-T50B).\n\n**Düzeltilen:** router hattın hızını kendisi bulurken, sorduğu sunuculardan bir ikisi geç yanıt verdiğinde yüklemeyi bazen\nbirkaç saniye boyunca gereğinden çok kısıyordu. Artık yalnızca neredeyse hepsi geç yanıt verdiğinde kısıyor; bu, kendi\nhattınızın dolduğunu gösterir.\n\n**SQM kullanmıyorsanız ya da routerınız Bullet M2 ise** bu sürüm sizin için bir şey değiştirmez.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız korunur.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.5/",
+      "version": "0.1.5"
+    },
+    {
+      "apps_api": 6,
+      "capabilities": [
+        "tun"
+      ],
+      "channel": "stable",
+      "date": "2026-12-23",
+      "files": [
+        {
           "name": "zyxel-vmg8623-t50b-0.1.4-sysupgrade.bin",
           "role": "update",
           "sha256": "796e3448de60258776d96719d78026e8c0a81504af4d1ff675a46e9853da758a",
@@ -156,5 +194,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 11
+  "sequence": 12
 }

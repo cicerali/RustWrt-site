@@ -3,5 +3,5 @@
 base_url = "https://rustwrt-os.pages.dev"
 
 [signing]
-sequence = 11
+sequence = 12
 expires = "2027-12-23"

@@ -9,6 +9,35 @@
       "date": "2026-12-23",
       "files": [
         {
+          "name": "ubiquiti-bullet-m2-0.1.5-sysupgrade.bin",
+          "role": "update",
+          "sha256": "8241f1adb8177d74052756de761985de664ae792e8378fd46ac34356d55b9738",
+          "size": 3341568,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.5/ubiquiti-bullet-m2-0.1.5-sysupgrade.bin"
+        },
+        {
+          "name": "ubiquiti-bullet-m2-0.1.5-factory.bin",
+          "role": "install",
+          "sha256": "9b0cda2af4ee07f2cb57feaeed522a5f4cf0fe3c49cea38776c7a6d16b644880",
+          "size": 3341720,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.5/ubiquiti-bullet-m2-0.1.5-factory.bin"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "Faster uploads with SQM, \"Smooth internet for gaming and video calls\" (Mi 4A and Zyxel VMG8623-T50B).\n\n**Fixed:** when the router finds the line's speed by itself, it sometimes limited uploads far too much for a few seconds,\nbecause one or two of the servers it asks answered late. It now slows down only when nearly all of them do, which is the\nsign that your own line is full.\n\n**If you do not use SQM, or have a Bullet M2:** nothing changes for you in this release.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your settings are\nkept.\n",
+        "tr": "SQM (\"Oyun ve görüntülü görüşme için akıcı internet\") açıkken daha hızlı yükleme (Mi 4A ve Zyxel VMG8623-T50B).\n\n**Düzeltilen:** router hattın hızını kendisi bulurken, sorduğu sunuculardan bir ikisi geç yanıt verdiğinde yüklemeyi bazen\nbirkaç saniye boyunca gereğinden çok kısıyordu. Artık yalnızca neredeyse hepsi geç yanıt verdiğinde kısıyor; bu, kendi\nhattınızın dolduğunu gösterir.\n\n**SQM kullanmıyorsanız ya da routerınız Bullet M2 ise** bu sürüm sizin için bir şey değiştirmez.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız korunur.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.5/",
+      "version": "0.1.5"
+    },
+    {
+      "apps_api": 6,
+      "capabilities": [],
+      "channel": "stable",
+      "date": "2026-12-23",
+      "files": [
+        {
           "name": "ubiquiti-bullet-m2-0.1.4-sysupgrade.bin",
           "role": "update",
           "sha256": "50ae1d3b3dc65c6c9ce623235f800679b46b97336da6243c36938142107bfb7b",
@@ -120,5 +149,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 11
+  "sequence": 12
 }

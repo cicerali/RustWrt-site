@@ -11,6 +11,37 @@
       "date": "2026-12-23",
       "files": [
         {
+          "name": "xiaomi-mi-4a-gigabit-0.1.5-sysupgrade.bin",
+          "role": "update",
+          "sha256": "00c11a90093b460667a389b6e4393a63fc3ad94693b40e175860a2a0956c268e",
+          "size": 4799199,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.5/xiaomi-mi-4a-gigabit-0.1.5-sysupgrade.bin"
+        },
+        {
+          "name": "xiaomi-mi-4a-gigabit-0.1.5.uImage",
+          "role": "install",
+          "sha256": "46f3a72a85ab865ae1ee20a434135f0545e2ff0a3720a6f04560fceba6769a48",
+          "size": 4798943,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.5/xiaomi-mi-4a-gigabit-0.1.5.uImage"
+        }
+      ],
+      "hardware_tested": true,
+      "notes": {
+        "en": "Faster uploads with SQM, \"Smooth internet for gaming and video calls\" (Mi 4A and Zyxel VMG8623-T50B).\n\n**Fixed:** when the router finds the line's speed by itself, it sometimes limited uploads far too much for a few seconds,\nbecause one or two of the servers it asks answered late. It now slows down only when nearly all of them do, which is the\nsign that your own line is full.\n\n**If you do not use SQM, or have a Bullet M2:** nothing changes for you in this release.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your settings are\nkept.\n",
+        "tr": "SQM (\"Oyun ve görüntülü görüşme için akıcı internet\") açıkken daha hızlı yükleme (Mi 4A ve Zyxel VMG8623-T50B).\n\n**Düzeltilen:** router hattın hızını kendisi bulurken, sorduğu sunuculardan bir ikisi geç yanıt verdiğinde yüklemeyi bazen\nbirkaç saniye boyunca gereğinden çok kısıyordu. Artık yalnızca neredeyse hepsi geç yanıt verdiğinde kısıyor; bu, kendi\nhattınızın dolduğunu gösterir.\n\n**SQM kullanmıyorsanız ya da routerınız Bullet M2 ise** bu sürüm sizin için bir şey değiştirmez.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız korunur.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.5/",
+      "version": "0.1.5"
+    },
+    {
+      "apps_api": 6,
+      "capabilities": [
+        "tun"
+      ],
+      "channel": "stable",
+      "date": "2026-12-23",
+      "files": [
+        {
           "name": "xiaomi-mi-4a-gigabit-0.1.4-sysupgrade.bin",
           "role": "update",
           "sha256": "4a6a159a6cb7bb0c5cd3bc507c2eba07bf37b018617fe9aad821648e6eff5122",
@@ -128,5 +159,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 11
+  "sequence": 12
 }

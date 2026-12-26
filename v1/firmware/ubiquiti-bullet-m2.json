@@ -1,7 +1,36 @@
 {
   "board": "ubiquiti-bullet-m2",
-  "expires": "2027-12-23",
+  "expires": "2027-12-26",
   "releases": [
+    {
+      "apps_api": 6,
+      "capabilities": [],
+      "channel": "stable",
+      "date": "2026-12-26",
+      "files": [
+        {
+          "name": "ubiquiti-bullet-m2-0.1.6-sysupgrade.bin",
+          "role": "update",
+          "sha256": "d2e24d9914fe787303f504cc9c1b654c4a74984bbb58502ac8a6742700ddcb7a",
+          "size": 3341516,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.6/ubiquiti-bullet-m2-0.1.6-sysupgrade.bin"
+        },
+        {
+          "name": "ubiquiti-bullet-m2-0.1.6-factory.bin",
+          "role": "install",
+          "sha256": "b5b7e38572d9f8b1f3f8fb179d644b5d2eca478ed9f969f9329c66acac73f1b1",
+          "size": 3341668,
+          "url": "https://github.com/cicerali/RustWrt-site/releases/download/os-0.1.6/ubiquiti-bullet-m2-0.1.6-factory.bin"
+        }
+      ],
+      "hardware_tested": false,
+      "notes": {
+        "en": "Reliable 5 GHz Wi-Fi on the Xiaomi Mi Router 4A Gigabit Edition.\n\n**Fixed:** after several days of uptime, the Mi 4A's 5 GHz radio (MT7612E) could occasionally hit a transmit hang and\ntrigger a driver hardware restart; due to a missing queue-wake call in the `mt76x02` kernel driver (upstream Linux\ncommit `524ef4b42b40`), its 5 GHz transmit queues stayed permanently stalled afterwards so clients could no longer\nconnect until a reboot (even restarting Wi-Fi did not clear it). The driver now wakes the transmit queues once recovery\nfinishes so 5 GHz recovers automatically.\n\n**If you have a Zyxel VMG8623-T50B or a Bullet M2:** nothing changes for you in this release.\n\n**Updating:** on System → Firmware update, check for updates and install this release when it is offered; your settings\nare kept.\n",
+        "tr": "Xiaomi Mi Router 4A Gigabit Edition için daha kararlı 5 GHz Wi-Fi.\n\n**Düzeltilen:** birkaç günlük kesintisiz kullanımdan sonra Mi 4A'nın 5 GHz radyosu (MT7612E) arada bir iletim takılması\nyaşayıp sürücü içi donanım sıfırlaması tetikleyebiliyordu; `mt76x02` çekirdek sürücüsündeki eksik kuyruk uyandırma\nçağrısı (upstream Linux `524ef4b42b40`) nedeniyle 5 GHz gönderim kuyrukları sıfırlama sonrasında kalıcı olarak kilitli\nkalıyor ve cihaz yeniden başlatılmadan (Wi-Fi yeniden başlatılsa bile) 5 GHz'e tekrar bağlanılamıyordu. Sürücü artık\nsıfırlama bitince gönderim kuyruklarını uyandırıyor ve 5 GHz kendiliğinden toparlanıyor.\n\n**Routerınız Zyxel VMG8623-T50B ya da Bullet M2 ise** bu sürüm sizin için bir şey değiştirmez.\n\n**Güncelleme:** Sistem → Firmware güncelleme'de güncellemeleri kontrol edin ve önerilen bu sürümü kurun; ayarlarınız\nkorunur.\n"
+      },
+      "page": "https://rustwrt-os.pages.dev/firmware/0.1.6/",
+      "version": "0.1.6"
+    },
     {
       "apps_api": 6,
       "capabilities": [],
@@ -149,5 +178,5 @@
     }
   ],
   "schema": 1,
-  "sequence": 12
+  "sequence": 13
 }
